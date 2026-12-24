@@ -170,7 +170,11 @@ body:String.raw`
 formulas:[["Shape to test","rational: limit comparison; n! or cⁿ: ratio; ( )ⁿ: root; ln n: integral; (−1)ⁿ: absolute, then alternating"]],
 examples:[
 E("Example 1","Four quick ones",String.raw`<p>Choose a test and decide: (a) \(\sum\frac{n-1}{2n+1}\) (b) \(\sum\frac{\sqrt{n^3+1}}{3n^3+4n^2+2}\) (c) \(\sum ne^{-n^2}\) (d) \(\sum\frac{2^k}{k!}\).</p>`,
-[String.raw`<p>(a) \(a_n\to\frac12\): diverges.</p>`,String.raw`<p>(b) Like \(\frac{n^{3/2}}{3n^3}=\frac{1}{3n^{3/2}}\): limit comparison with \(p=\frac32\), converges.</p>`,String.raw`<p>(c) Integral test, \(\int xe^{-x^2}\) finite: converges.</p>`,String.raw`<p>(d) Ratio \(\frac{2}{k+1}\to0\): converges.</p>`],String.raw`diverges; converges; converges; converges`)],
+[String.raw`<p>(a) \(a_n\to\frac12\): diverges.</p>`,String.raw`<p>(b) Like \(\frac{n^{3/2}}{3n^3}=\frac{1}{3n^{3/2}}\): limit comparison with \(p=\frac32\), converges.</p>`,String.raw`<p>(c) Integral test, \(\int xe^{-x^2}\) finite: converges.</p>`,String.raw`<p>(d) Ratio \(\frac{2}{k+1}\to0\): converges.</p>`],String.raw`diverges; converges; converges; converges`),
+E("Example 2","Absolutely or conditionally?",String.raw`<p>Classify \(\sum\frac{(-1)^nn}{n^2+1}\).</p>`,
+[String.raw`<p><b>Absolute first.</b> \(\frac{n}{n^2+1}\) behaves like \(\frac1n\): limit comparison gives ratio \(\frac{n^2}{n^2+1}\to1\), and \(\sum\frac1n\) diverges. Not absolutely convergent.</p>`,
+String.raw`<p><b>Then the alternating test.</b> \(b_n=\frac{n}{n^2+1}\gt0\). It decreases: \(f(x)=\frac{x}{x^2+1}\) has \(f'=\frac{1-x^2}{(x^2+1)^2}\le0\) for \(x\ge1\). And \(b_n\to0\). Converges.</p>`,
+String.raw`<p><b>Conclude.</b> Conditionally convergent.</p>`],String.raw`Conditionally convergent`)],
 problems:[
 E("Problem 1","",String.raw`<p>Decide \(\sum\frac{(-1)^n}{\ln n}\), \(n\ge2\).</p>`,[String.raw`<p>\(\frac{1}{\ln n}\gt\frac1n\), so not absolutely. Alternating test passes. Conditionally convergent.</p>`],String.raw`Conditionally convergent`),
 E("Problem 2","",String.raw`<p>Decide \(\sum\left(\frac{n}{n+1}\right)^{n^2}\).</p>`,[String.raw`<p>Root test: \(\left(\frac{n}{n+1}\right)^n\to e^{-1}\lt1\). Converges.</p>`],String.raw`Converges`),

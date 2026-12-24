@@ -80,7 +80,7 @@ body:String.raw`
 <figure class="figure"><svg viewBox="0 0 360 170" role="img" aria-label="Polar box with sides dr and r dtheta"><g transform="translate(40,150)"><line class="m" x1="0" y1="0" x2="300" y2="0"/><path class="m" d="M0 0 L240 -110"/><path class="m" d="M0 0 L250 -60"/><path class="zl" d="M160 -38 A165 165 0 0 0 150 -69 L196 -90 A215 215 0 0 1 209 -50Z"/><text x="215" y="-38">dr</text><text x="130" y="-82">r dθ</text><text x="40" y="-8">θ</text></g></svg><figcaption>A polar box is about \(dr\) by \(r\,d\theta\), so \(dA = r\,dr\,d\theta\).</figcaption></figure>
 <p>A small box between radii \(r\) and \(r+dr\) and angles \(\theta\) and \(\theta+d\theta\) is nearly a rectangle with sides \(dr\) and \(r\,d\theta\) (arc length is radius times angle). So its area is \(r\,dr\,d\theta\).</p>
 <div class="def"><span class="lab">Double integrals in polar coordinates</span>
-<p>If \(D\) is \(\alpha\le\theta\le\beta\), \(h_1(\theta)\le r\le h_2(\theta)\), then \[\iint_Df\,dA=\int_\alpha^\beta\int_{h_1(\theta)}^{h_2(\theta)}f(r\cos\theta,r\sin\theta)\,r\,dr\,d\theta.\]</p></div>
+<p>If \(D\) is \(\alpha\le\theta\le\beta\), \(h_1(\theta)\le r\le h_2(\theta)\), then \[\begin{aligned}&\iint_Df\,dA=\\&\int_\alpha^\beta\int_{h_1(\theta)}^{h_2(\theta)}f(r\cos\theta,r\sin\theta)\,r\,dr\,d\theta.\end{aligned}\]</p></div>
 <h3>Circles not centred at the origin</h3>
 <p>These come up constantly. Substitute and divide by \(r\):</p>
 <ul><li>\(x^2+y^2=2ax\) is \(r=2a\cos\theta\) (a circle of radius \(a\) through the origin, centred on the \(x\)-axis), for \(-\frac\pi2\le\theta\le\frac\pi2\).</li><li>\(x^2+y^2=2ay\) is \(r=2a\sin\theta\), for \(0\le\theta\le\pi\).</li><li>A vertical line \(x=a\) is \(r=a\sec\theta\); a horizontal line \(y=b\) is \(r=b\csc\theta\).</li></ul>
@@ -214,7 +214,7 @@ idea:String.raw`<p>Cylindrical coordinates are polar coordinates in the \(xy\)-p
 body:String.raw`
 <p>\(x=r\cos\theta\), \(y=r\sin\theta\), \(z=z\). Then \(x^2+y^2=r^2\), so surfaces round the \(z\)-axis become simple: the cylinder \(x^2+y^2=4\) is \(r=2\), the paraboloid \(z=x^2+y^2\) is \(z=r^2\), and the cone \(z=\sqrt{x^2+y^2}\) is \(z=r\).</p>
 <div class="def"><span class="lab">Triple integrals in cylindrical coordinates</span>
-<p>\[\begin{aligned}&\iiint_Ef\,dV=\\&\int_\alpha^\beta\int_{h_1(\theta)}^{h_2(\theta)}\int_{u_1(r,\theta)}^{u_2(r,\theta)}f(r\cos\theta,r\sin\theta,z)\,r\,dz\,dr\,d\theta.\end{aligned}\]</p>
+<p>\[\begin{aligned}&\iiint_Ef\,dV=\int_\alpha^\beta\int_{h_1(\theta)}^{h_2(\theta)}\int_{u_1(r,\theta)}^{u_2(r,\theta)}\\&\quad f(r\cos\theta,r\sin\theta,z)\,r\,dz\,dr\,d\theta.\end{aligned}\]</p>
 <p>It is the \(z\)-simple setup of 15.6, with the shadow done in polar.</p></div>
 <p>The same recipe applies: \(z\) between two surfaces (now written in \(r\)), then the shadow in polar. Don't forget the \(r\).</p>
 <h3>Which coordinates?</h3>
