@@ -1,0 +1,87 @@
+<!DOCTYPE html><html lang="en"><head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Calc 3 and 4 Lab</title>
+<meta name="theme-color" content="#f3f6fb">
+<link rel="icon" type="image/svg+xml" href="assets/icon.svg">
+<link rel="apple-touch-icon" href="assets/icon-180.png">
+<link rel="manifest" href="manifest.webmanifest">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<script>try{if(localStorage.getItem('engMathTheme')==='dark')document.documentElement.dataset.theme='dark';}catch(_){}</script>
+<style>[hidden]{display:none!important}</style>
+<link rel="stylesheet" href="assets/katex/katex.min.css">
+<link rel="stylesheet" href="assets/old/base.css?v=1798125487">
+<link rel="stylesheet" href="assets/old/mobile.css?v=1798125487">
+<link rel="stylesheet" href="assets/old/dark-mode.css?v=1798125487">
+<link rel="stylesheet" href="assets/lab.css?v=1798125487">
+</head>
+<body>
+<div class="shell">
+  <div class="topbar"><button type="button" class="mobileNavBtn" aria-label="Open course navigation" aria-controls="mobileCourseDrawer" aria-expanded="false"><span class="mobileNavBtnLines" aria-hidden="true"><span></span><span></span><span></span></span></button>
+    <div class="brand">
+      <div class="logo" aria-label="Calc 3 and 4 Lab logo">
+        <span class="logoMonogram">C34</span>
+        <span class="logoRule" aria-hidden="true"></span>
+        <span class="logoLab">LAB</span>
+      </div>
+      <div><h1>Calc 3 and 4 Lab</h1><p>NTU Calculus A 3 and 4 · Stewart, Early Transcendentals 9e</p></div>
+    </div>
+    <div class="topActions">
+      <button type="button" class="themeToggle soundToggle" data-sound-toggle onclick="toggleSoundEffects()" aria-pressed="true" title="Turn sound effects off"><span class="themeToggleIcon soundToggleIcon" aria-hidden="true">♪</span><span class="themeToggleText soundToggleText">Sound on</span></button>
+      <button type="button" class="themeToggle" data-theme-toggle onclick="toggleSiteTheme()" aria-pressed="false" title="Switch to dark mode"><span class="themeToggleIcon" aria-hidden="true">☾</span><span class="themeToggleText">Dark mode</span></button>
+      <div class="progressBox">
+        <div class="progressLabel"><span id="progressLabel">Chapter progress</span><b id="progressPct">0%</b></div>
+        <div class="progressTrack"><div class="progressFill" id="progressFill" style="width:0%"></div></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="layout">
+    <aside class="sidebar" id="mobileCourseDrawer"><div class="mobileDrawerHead"><span class="mobileDrawerTitle">Course navigation</span><div class="mobileDrawerActions"><button type="button" class="mobileThemeToggle soundToggle" data-sound-toggle onclick="toggleSoundEffects()" aria-pressed="true" title="Turn sound effects off"><span class="themeToggleIcon soundToggleIcon" aria-hidden="true">♪</span><span class="themeToggleText soundToggleText">Sound on</span></button><button type="button" class="mobileThemeToggle" data-theme-toggle onclick="toggleSiteTheme()" aria-pressed="false" title="Switch to dark mode"><span class="themeToggleIcon" aria-hidden="true">☾</span><span class="themeToggleText">Dark mode</span></button><button type="button" class="mobileDrawerClose" aria-label="Close course navigation">Close</button></div></div>
+      <div class="hero" id="heroPanel">
+        <button class="heroToggle" onclick="toggleHeroTools()" aria-expanded="false" id="heroToggle">
+          <span class="heroToggleText"><span class="heroToggleBadge">C34</span><span class="heroToggleTitle">Course tools</span></span>
+          <span class="heroChevron">⌄</span>
+        </button>
+        <div class="heroBody">
+          <div class="toolrow">
+            <button class="smallbtn examTool" onclick="goExams()">Exam practice</button>
+            <button class="smallbtn" onclick="openFormulas()">Formula sheet</button>
+            <button class="smallbtn dangerTool" onclick="resetProgress()">Reset progress</button>
+          </div>
+        </div>
+      </div>
+      <div class="courseMap" id="courseMap"></div>
+      <div id="unitList"></div>
+    </aside>
+
+    <main class="main">
+      <div class="lessonBanner" id="banner">
+        <div class="eyebrow" id="bannerEyebrow"></div>
+        <h2 id="bannerTitle">Loading</h2>
+        <p id="bannerDesc"></p>
+      </div>
+      <section class="card" id="card"><p>Loading the lesson…</p></section>
+      <div class="footerNote" id="saveFooterNote">Progress is saved on this device. Whiteboards are for this session only.</div>
+    </main>
+  </div>
+</div>
+
+<div class="modal" id="formulaModal">
+  <div class="modalBox">
+    <button class="close" onclick="closeFormulas()">Close</button>
+    <h2 id="formulaTitle">Formula sheet</h2>
+    <div id="formulaBody"></div>
+  </div>
+</div>
+
+<script defer src="assets/katex/katex.min.js"></script>
+<script defer src="assets/katex/contrib/auto-render.min.js"></script>
+<script defer src="assets/old/theme.js?v=1798125487"></script>
+<script defer src="assets/old/mobile.js?v=1798125487"></script>
+<script defer src="assets/old/whiteboard.js?v=1798125487"></script>
+<script defer src="content/catalog.js?v=1798125487"></script>
+<script defer src="content/exams.js?v=1798125487"></script>
+<script defer src="assets/widgets.js?v=1798125487"></script>
+<script defer src="assets/lab.js?v=1798125487"></script>
+</body></html>

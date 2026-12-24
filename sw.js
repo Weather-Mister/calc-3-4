@@ -1,0 +1,14 @@
+/* Offline support: network first, cache as the offline fallback. Every chapter is cached on install so the whole site works offline. */
+const V='c34-1798125487';
+self.addEventListener('install',e=>{e.waitUntil(caches.open(V).then(c=>c.addAll(['./','index.html','manifest.webmanifest','assets/lab.css','assets/lab.js','assets/widgets.js','assets/icon.svg','assets/icon-180.png','assets/old/base.css','assets/old/mobile.css','assets/old/dark-mode.css','assets/old/theme.js','assets/old/mobile.js','assets/old/whiteboard.js','content/catalog.js','content/exams.js','content/ch11.js','content/ch12.js','content/ch14.js','content/ch15.js','content/ch16.js','content/ch90.js','assets/katex/katex.min.css','assets/katex/katex.min.js','assets/katex/contrib/auto-render.min.js','assets/katex/fonts/KaTeX_AMS-Regular.woff2','assets/katex/fonts/KaTeX_Caligraphic-Bold.woff2','assets/katex/fonts/KaTeX_Caligraphic-Regular.woff2','assets/katex/fonts/KaTeX_Fraktur-Bold.woff2','assets/katex/fonts/KaTeX_Fraktur-Regular.woff2','assets/katex/fonts/KaTeX_Main-Bold.woff2','assets/katex/fonts/KaTeX_Main-BoldItalic.woff2','assets/katex/fonts/KaTeX_Main-Italic.woff2','assets/katex/fonts/KaTeX_Main-Regular.woff2','assets/katex/fonts/KaTeX_Math-BoldItalic.woff2','assets/katex/fonts/KaTeX_Math-Italic.woff2','assets/katex/fonts/KaTeX_SansSerif-Bold.woff2','assets/katex/fonts/KaTeX_SansSerif-Italic.woff2','assets/katex/fonts/KaTeX_SansSerif-Regular.woff2','assets/katex/fonts/KaTeX_Script-Regular.woff2','assets/katex/fonts/KaTeX_Size1-Regular.woff2','assets/katex/fonts/KaTeX_Size2-Regular.woff2','assets/katex/fonts/KaTeX_Size3-Regular.woff2','assets/katex/fonts/KaTeX_Size4-Regular.woff2','assets/katex/fonts/KaTeX_Typewriter-Regular.woff2'])).then(()=>self.skipWaiting()));});
+self.addEventListener('activate',e=>{e.waitUntil(caches.keys().then(ks=>Promise.all(ks.filter(k=>k!==V).map(k=>caches.delete(k)))).then(()=>self.clients.claim()));});
+self.addEventListener('fetch',e=>{
+  const u=new URL(e.request.url);
+  if(e.request.method!=='GET') return;
+  if(u.origin!==location.origin && !u.hostname.includes('fonts.g')) return;
+  if(e.request.mode==='navigate'){ e.respondWith(fetch(e.request).then(r=>{const cl=r.clone(); caches.open(V).then(c=>c.put('index.html',cl)); return r;}).catch(()=>caches.match('index.html'))); return; }
+  if(u.origin!==location.origin){ e.respondWith(caches.open(V).then(async c=>{ const hit=await c.match(e.request); if(hit) return hit; const r=await fetch(e.request); c.put(e.request,r.clone()); return r; })); return; }
+  /* site files: always try the network first so a new version shows at once; fall back to the cache offline */
+  e.respondWith(fetch(e.request).then(r=>{ if(r.ok){ const cl=r.clone(); caches.open(V).then(c=>c.put(e.request,cl)); } return r; })
+    .catch(()=>caches.open(V).then(c=>c.match(e.request,{ignoreSearch:true}))));
+});
