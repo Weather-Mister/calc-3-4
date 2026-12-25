@@ -118,7 +118,9 @@ body:String.raw`
 <p>Clairaut is also how you check a field is conservative in 16.3: \(P_y=Q_x\) is just Clairaut for the potential.</p>
 <h3>Implicit partial derivatives</h3>
 <p>If \(F(x,y,z)=0\) defines \(z\) as a function of \(x\) and \(y\), differentiate both sides in \(x\), remembering \(z\) depends on \(x\). That gives \(F_x+F_z\frac{\partial z}{\partial x}=0\), so</p>
-<p>\[\frac{\partial z}{\partial x}=-\frac{F_x}{F_z},\qquad\frac{\partial z}{\partial y}=-\frac{F_y}{F_z}.\]</p>`,
+<p>\[\frac{\partial z}{\partial x}=-\frac{F_x}{F_z},\qquad\frac{\partial z}{\partial y}=-\frac{F_y}{F_z}.\]</p>
+<h3>When Clairaut fails</h3>
+<p>Clairaut needs the mixed partials to be <b>continuous</b>. Piecewise functions defined by one formula away from the origin and a separate value at the origin are the standard way to break that, and the professor's course works one in full. At the origin you can't use the formula: go back to the limit definition each time.</p>`,
 formulas:[["Partial, by definition","\\(f_x(a,b)=\\lim_{h\\to0}\\frac{f(a+h,b)-f(a,b)}{h}\\)"],["Clairaut","\\(f_{xy}=f_{yx}\\) when both are continuous"],["Implicit","\\(\\frac{\\partial z}{\\partial x}=-\\frac{F_x}{F_z},\\ \\frac{\\partial z}{\\partial y}=-\\frac{F_y}{F_z}\\)"]],
 examples:[
 E("Example 1","Partials and a mixed partial",String.raw`<p>For \(f(x,y)=x^3y^2+e^{xy}\), find \(f_x\), \(f_y\) and check \(f_{xy}=f_{yx}\).</p>`,
@@ -132,7 +134,12 @@ String.raw`<p><b>\(f_x\).</b> \(f(h,0)=\frac{0}{h^2}=0\), so \(f_x(0,0)=\lim\fra
 String.raw`<p><b>\(f_y\).</b> \(f(0,h)=0\) too, so \(f_y(0,0)=0\).</p>`],String.raw`\(f_x(0,0)=f_y(0,0)=0\)`),
 E("Example 3","Implicit differentiation",String.raw`<p>\(x^2+2y^2+3z^2=1\) defines \(z(x,y)\) near a point with \(z\gt0\). Find \(\partial z/\partial x\).</p>`,
 [String.raw`<p><b>Write it as \(F=0\).</b> \(F=x^2+2y^2+3z^2-1\), so \(F_x=2x\), \(F_z=6z\).</p>`,
-String.raw`<p><b>Formula.</b> \(\frac{\partial z}{\partial x}=-\frac{2x}{6z}=-\frac{x}{3z}\).</p>`],String.raw`\(-\frac{x}{3z}\)`)],
+String.raw`<p><b>Formula.</b> \(\frac{\partial z}{\partial x}=-\frac{2x}{6z}=-\frac{x}{3z}\).</p>`],String.raw`\(-\frac{x}{3z}\)`),
+E("Example 4","Mixed partials that disagree",String.raw`<p>Let \(f(x,y)=\dfrac{2xy(x^2-y^2)}{x^2+y^2}\) for \((x,y)\ne(0,0)\) and \(f(0,0)=0\). Find \(f_{xy}(0,0)\) and \(f_{yx}(0,0)\).</p>`,
+[String.raw`<p><b>Get \(f_x\) on the \(y\)-axis.</b> By definition \(f_x(0,y)=\lim_{h\to0}\frac{f(h,y)-f(0,y)}{h}=\lim_{h\to0}\frac{2y(h^2-y^2)}{h^2+y^2}=-2y\) (this also holds at \(y=0\), where it gives 0).</p>`,
+String.raw`<p><b>Get \(f_y\) on the \(x\)-axis.</b> \(f_y(x,0)=\lim_{k\to0}\frac{f(x,k)-f(x,0)}{k}=\lim_{k\to0}\frac{2x(x^2-k^2)}{x^2+k^2}=2x\).</p>`,
+String.raw`<p><b>Differentiate once more.</b> \(f_{xy}(0,0)=\frac{d}{dy}(-2y)\big|_0=-2\) and \(f_{yx}(0,0)=\frac{d}{dx}(2x)\big|_0=2\).</p>`,
+String.raw`<p><b>Why Clairaut doesn't apply.</b> The two answers differ, so the mixed partials can't both be continuous at the origin. Clairaut's hypothesis fails, not the theorem.</p>`],String.raw`\(f_{xy}(0,0)=-2,\ f_{yx}(0,0)=2\)`)],
 problems:[
 E("Problem 1","",String.raw`<p>Find all first partials of \(w=\ln(x+2y+3z)\).</p>`,
 [String.raw`<p><b>Chain rule, one variable at a time.</b> The inside has derivative 1, 2, 3 in \(x,y,z\).</p>`,String.raw`<p><b>Chain rule on the log.</b> \(w_x=\frac{1}{x+2y+3z}\), \(w_y=\frac{2}{x+2y+3z}\), \(w_z=\frac{3}{x+2y+3z}\).</p>`],String.raw`\(\frac{1}{u},\frac{2}{u},\frac{3}{u}\) with \(u=x+2y+3z\)`),
@@ -171,7 +178,12 @@ body:String.raw`
 <p>\(f\) is differentiable at \((a,b)\) when the error \(f-L\) shrinks faster than the distance to \((a,b)\). Two facts carry almost every exam question:</p>
 <div class="thm"><span class="lab">The two facts</span>
 <ol><li>If \(f_x\) and \(f_y\) exist near \((a,b)\) and are continuous at \((a,b)\), then \(f\) is differentiable there.</li><li>If \(f\) is differentiable at \((a,b)\), then it is continuous there, every directional derivative exists, and \(D_{\mathbf u}f=\nabla f\cdot\mathbf u\).</li></ol></div>
-<p>So to show a function is <b>not</b> differentiable at a point, show it is not continuous there, or show some directional derivative disagrees with \(\nabla f\cdot\mathbf u\). Having \(f_x\) and \(f_y\) exist is not enough: see the exam question at the end of this section.</p>`,
+<p>So to show a function is <b>not</b> differentiable at a point, show it is not continuous there, or show some directional derivative disagrees with \(\nabla f\cdot\mathbf u\). Having \(f_x\) and \(f_y\) exist is not enough: see the exam question at the end of this section.</p>
+<h3>The definition, written out</h3>
+<p>Write the change in \(f\) as the linear part plus an error:</p>
+<p>\[\begin{aligned}f(a+h,b+k)=f(a,b)&+f_x(a,b)\,h+f_y(a,b)\,k\\&+E(h,k).\end{aligned}\]</p>
+<div class="def"><span class="lab">Differentiable at \((a,b)\)</span><p>\(f\) is differentiable at \((a,b)\) when \(\dfrac{E(h,k)}{\sqrt{h^2+k^2}}\to0\) as \((h,k)\to(0,0)\). The error must be small even compared with the distance moved.</p></div>
+<p>To use it on a piecewise function: get \(f_x(a,b)\) and \(f_y(a,b)\) from the limit definition, form \(E\), divide by \(\sqrt{h^2+k^2}\) and test the limit with the methods of 14.2.</p>`,
 formulas:[["Tangent plane (graph)","\\(z=f(a,b)+f_x(a,b)(x-a)+f_y(a,b)(y-b)\\)"],["Tangent plane (level surface)","\\(\\nabla F(P)\\cdot\\langle x-x_0,y-y_0,z-z_0\\rangle=0\\)"],["Differential","\\(dz=f_x\\,dx+f_y\\,dy\\)"]],
 examples:[
 E("Example 1","Tangent plane and an estimate",String.raw`<p>Find the tangent plane to \(z=x^2+3y^2\) at \((1,1,4)\) and use it to estimate \(f(1.1,0.95)\).</p>`,
@@ -185,7 +197,12 @@ String.raw`<p><b>Worst case.</b> Take both errors at \(+0.1\): \(dV=2\pi(50)(0.1
 E("Example 3","Partials exist but no differentiability",String.raw`<p>\(f(x,y)=\dfrac{xy}{x^2+y^2}\), \(f(0,0)=0\). Show \(f_x(0,0)\) and \(f_y(0,0)\) exist but \(f\) is not differentiable at the origin.</p>`,
 [String.raw`<p><b>Partials.</b> \(f(h,0)=f(0,h)=0\), so both partials are \(0\).</p>`,
 String.raw`<p><b>Continuity.</b> On \(y=x\), \(f=\frac12\), but \(f(0,0)=0\). Not continuous (14.2, Example 1).</p>`,
-String.raw`<p><b>Conclude.</b> Differentiable functions are continuous, so \(f\) is not differentiable at the origin, even though both partials exist.</p>`],String.raw`Partials are 0; not differentiable since not continuous.`)],
+String.raw`<p><b>Conclude.</b> Differentiable functions are continuous, so \(f\) is not differentiable at the origin, even though both partials exist.</p>`],String.raw`Partials are 0; not differentiable since not continuous.`),
+E("Example 4","Continuous, partials exist, still not differentiable",String.raw`<p>Let \(f(x,y)=\dfrac{xy}{\sqrt{x^2+y^2}}\), \(f(0,0)=0\). Show \(f\) is continuous at the origin and \(f_x(0,0)=f_y(0,0)=0\), but \(f\) is not differentiable there.</p>`,
+[String.raw`<p><b>Continuous.</b> \(|xy|\le\frac12(x^2+y^2)\), so \(|f|\le\frac12\sqrt{x^2+y^2}\to0=f(0,0)\).</p>`,
+String.raw`<p><b>Partials by definition.</b> \(f(h,0)=0\) for every \(h\), so \(f_x(0,0)=\lim\frac{0-0}{h}=0\). The same for \(f_y\).</p>`,
+String.raw`<p><b>The error.</b> \(E(h,k)=f(h,k)-0-0\cdot h-0\cdot k=\frac{hk}{\sqrt{h^2+k^2}}\), so \(\frac{E}{\sqrt{h^2+k^2}}=\frac{hk}{h^2+k^2}\).</p>`,
+String.raw`<p><b>Test the limit.</b> Along \(k=0\) it is 0. Along \(k=h\) it is \(\frac12\). No limit, so it doesn't tend to 0, and \(f\) is not differentiable at the origin.</p>`],String.raw`Continuous with \(f_x=f_y=0\) at the origin, but \(E/\sqrt{h^2+k^2}=\frac{hk}{h^2+k^2}\) has no limit: not differentiable`)],
 problems:[
 E("Problem 1","",String.raw`<p>Find the linearization of \(f(x,y)=\sqrt{x^2+y^2}\) at \((3,4)\) and estimate \(\sqrt{3.02^2+3.97^2}\).</p>`,
 [String.raw`<p><b>Values at the nearby nice point \((3,4)\).</b> \(f=5\), \(f_x=\frac x5=\frac35\), \(f_y=\frac45\).</p>`,String.raw`<p><b>Linearize, then plug in.</b> \(L=5+\frac35(x-3)+\frac45(y-4)\). At \((3.02,3.97)\): \(5+0.012-0.024=4.988\).</p>`],String.raw`\(L=5+\frac35(x-3)+\frac45(y-4)\); \(\approx4.988\)`),
@@ -235,7 +252,12 @@ String.raw`<p><b>Partials there.</b> \(f_x=2xy^3=2\), \(f_y=3x^2y^2=3\). \(\frac
 String.raw`<p><b>Chain rule.</b> \(2(-1)+3(2)=4\).</p>`],String.raw`\(4\)`),
 E("Example 3","Polar coordinates",String.raw`<p>\(u=f(x,y)\) with \(x=r\cos\theta\), \(y=r\sin\theta\). Express \(u_r\) and \(u_\theta\) in terms of \(f_x,f_y\).</p>`,
 [String.raw`<p><b>Tree.</b> \(u\) depends on \(x,y\), which depend on \(r,\theta\).</p>`,
-String.raw`<p><b>Chain rule, one path per variable.</b> \(u_r=f_x\cos\theta+f_y\sin\theta\), and \(u_\theta=f_x(-r\sin\theta)+f_y(r\cos\theta)\).</p>`],String.raw`\(u_r=f_x\cos\theta+f_y\sin\theta\), \(u_\theta=-rf_x\sin\theta+rf_y\cos\theta\)`)],
+String.raw`<p><b>Chain rule, one path per variable.</b> \(u_r=f_x\cos\theta+f_y\sin\theta\), and \(u_\theta=f_x(-r\sin\theta)+f_y(r\cos\theta)\).</p>`],String.raw`\(u_r=f_x\cos\theta+f_y\sin\theta\), \(u_\theta=-rf_x\sin\theta+rf_y\cos\theta\)`),
+E("Example 4","Second derivatives in polar coordinates",String.raw`<p>\(f(x,y)\) has continuous second partials, and \(x=r\cos\theta\), \(y=r\sin\theta\). Show \(\dfrac{\partial^2 f}{\partial r^2}=\cos^2\theta\,f_{xx}+2\sin\theta\cos\theta\,f_{xy}+\sin^2\theta\,f_{yy}\).</p>`,
+[String.raw`<p><b>First derivative.</b> \(x_r=\cos\theta\), \(y_r=\sin\theta\), so \(f_r=f_x\cos\theta+f_y\sin\theta\).</p>`,
+String.raw`<p><b>Differentiate again in \(r\).</b> \(\theta\) is held fixed, so \(\cos\theta,\sin\theta\) are constants. But \(f_x\) and \(f_y\) are functions of \(x,y\), so each needs the chain rule again: \((f_x)_r=f_{xx}\cos\theta+f_{xy}\sin\theta\) and \((f_y)_r=f_{yx}\cos\theta+f_{yy}\sin\theta\).</p>`,
+String.raw`<p><b>Put it together.</b> \(f_{rr}=\cos\theta(f_{xx}\cos\theta+f_{xy}\sin\theta)+\sin\theta(f_{yx}\cos\theta+f_{yy}\sin\theta)\).</p>`,
+String.raw`<p><b>Use Clairaut.</b> The second partials are continuous, so \(f_{yx}=f_{xy}\) and the two middle terms combine into \(2\sin\theta\cos\theta\,f_{xy}\).</p>`],String.raw`\(f_{rr}=\cos^2\theta\,f_{xx}+2\sin\theta\cos\theta\,f_{xy}+\sin^2\theta\,f_{yy}\)`)],
 problems:[
 E("Problem 1","",String.raw`<p>\(x^2y+y^3=2x+8\). Find \(dy/dx\).</p>`,
 [String.raw`<p><b>\(F=x^2y+y^3-2x-8\).</b> \(F_x=2xy-2\), \(F_y=x^2+3y^2\).</p>`,String.raw`<p><b>Implicit formula \(-F_x/F_y\).</b> \(\frac{dy}{dx}=-\frac{2xy-2}{x^2+3y^2}\).</p>`],String.raw`\(-\dfrac{2xy-2}{x^2+3y^2}\)`),

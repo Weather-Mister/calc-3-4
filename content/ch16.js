@@ -103,7 +103,8 @@ body:String.raw`
 <p><b>Why 2 and 3 match.</b> Two paths \(C_1,C_2\) from \(A\) to \(B\) make a loop: \(C_1\) followed by \(C_2\) backwards. The loop integral is \(\int_{C_1}-\int_{C_2}\), so it is zero exactly when the two path integrals agree.</p>
 <p><b>Why 2 gives 1.</b> Fix a starting point \(A\) and define \(f(x,y)=\int_A^{(x,y)}\mathbf F\cdot d\mathbf r\), which makes sense because the path doesn't matter. Reach \((x,y)\) by a path whose last piece is horizontal. Along that piece only \(P\,dx\) counts, so differentiating in \(x\) gives \(f_x=P\). A last piece that is vertical gives \(f_y=Q\). So \(\nabla f=\mathbf F\).</p>
 <h3>Conservation of energy</h3>
-<p>This is where the name comes from. If a conservative force \(\mathbf F=-\nabla P\) moves a particle of mass \(m\) from \(A\) to \(B\), the work is \(P(A)-P(B)\) by the fundamental theorem. Newton's law \(\mathbf F=m\mathbf r''\) shows the same work equals the gain in kinetic energy \(K=\frac12m|\mathbf v|^2\). Setting the two equal gives \(P(A)+K(A)=P(B)+K(B)\): potential plus kinetic energy stays constant.</p>`,
+<p>This is where the name comes from. If a conservative force \(\mathbf F=-\nabla P\) moves a particle of mass \(m\) from \(A\) to \(B\), the work is \(P(A)-P(B)\) by the fundamental theorem. Newton's law \(\mathbf F=m\mathbf r''\) shows the same work equals the gain in kinetic energy \(K=\frac12m|\mathbf v|^2\). Setting the two equal gives \(P(A)+K(A)=P(B)+K(B)\): potential plus kinetic energy stays constant.</p>
+<p><b>A second way to find \(f\).</b> The professor's course also uses this: integrate each component in its own variable, \(\int P\,dx=\dots+A(y,z)\), \(\int Q\,dy=\dots+B(x,z)\), \(\int R\,dz=\dots+C(x,y)\). Then write one \(f\) that contains every term that appears, each once. A term that shows up in two of the lists is the same term, not two. Always check \(\nabla f=\mathbf F\) at the end.</p>`,
 formulas:[["Fundamental theorem","\\(\\int_C\\nabla f\\cdot d\\mathbf r=f(B)-f(A)\\)"],["Test (2D, no holes)","\\(P_y=Q_x\\)"],["Closed loops","\\(\\oint_C\\nabla f\\cdot d\\mathbf r=0\\)"]],
 examples:[
 E("Example 1","Test, then find the potential",String.raw`<p>Is \(\mathbf F=\langle3+2xy,\ x^2-3y^2\rangle\) conservative? If so find \(f\), and evaluate \(\int_C\mathbf F\cdot d\mathbf r\) along any curve from \((1,0)\) to \((-1,0)\).</p>`,
@@ -117,7 +118,12 @@ String.raw`<p><b>From \(Q\).</b> \(f_y=2xy+g_y=2xy+e^{3z}\), so \(g=ye^{3z}+h(z)
 String.raw`<p><b>From \(R\).</b> \(f_z=3ye^{3z}+h'(z)=3ye^{3z}\), so \(h\) is constant.</p>`],String.raw`\(f=xy^2+ye^{3z}\)`),
 E("Example 3","A closed loop",String.raw`Find \(\oint_C\mathbf F\cdot d\mathbf r\) for \(\mathbf F=\langle2xy+\cos x,\ x^2\rangle\), with \(C\) the ellipse \(x^2+4y^2=4\), once counterclockwise.`,
 [String.raw`<p><b>Don't parametrize yet.</b> Test first: \(P_y=2x\), \(Q_x=2x\), equal on the whole plane, which has no holes.</p>`,
-String.raw`<p><b>Conservative means every loop gives 0.</b> A closed curve starts and ends at the same point, so \(f(\text{end})-f(\text{start})=0\). Here \(f=x^2y+\sin x\).</p>`],String.raw`\(0\)`)],
+String.raw`<p><b>Conservative means every loop gives 0.</b> A closed curve starts and ends at the same point, so \(f(\text{end})-f(\text{start})=0\). Here \(f=x^2y+\sin x\).</p>`],String.raw`\(0\)`),
+E("Example 4","The field with a hole, on a half-plane",String.raw`<p>\(\mathbf F=\left\langle\dfrac{-y}{x^2+y^2},\dfrac{x}{x^2+y^2}\right\rangle\). Find a potential on the upper half-plane \(y\gt0\), and use it to find \(\int_C\mathbf F\cdot d\mathbf r\) for any path \(C\) in \(y\gt0\) from \((1,1)\) to \((-1,1)\).</p>`,
+[String.raw`<p><b>Why not \(\arctan(y/x)\)?</b> It has the right gradient, but it isn't defined on the \(y\)-axis, and the upper half-plane contains part of the \(y\)-axis. A potential must work on the whole region.</p>`,
+String.raw`<p><b>A formula that works on \(y\gt0\).</b> Try \(f=-\arctan(x/y)\), fine whenever \(y\ne0\). Then \(f_x=-\frac{1/y}{1+x^2/y^2}=\frac{-y}{x^2+y^2}\) and \(f_y=-\frac{-x/y^2}{1+x^2/y^2}=\frac{x}{x^2+y^2}\). So \(\nabla f=\mathbf F\).</p>`,
+String.raw`<p><b>The upper half-plane has no hole.</b> It is simply connected, so this is consistent with \(P_y=Q_x\): there the field really is conservative. Round the origin it is not.</p>`,
+String.raw`<p><b>Fundamental theorem.</b> \(f(-1,1)-f(1,1)=-\arctan(-1)+\arctan1=\frac\pi2\), for every path that stays in \(y\gt0\). (It is the change in the polar angle, from \(\frac\pi4\) to \(\frac{3\pi}4\).)</p>`],String.raw`\(f=-\arctan(x/y)\), and the integral is \(\frac\pi2\)`)],
 problems:[
 E("Problem 1","",String.raw`<p>Is \(\mathbf F=\langle x^2y,\ xy^2\rangle\) conservative?</p>`,
 [String.raw`<p><b>Test \(P_y=Q_x\).</b> \(P_y=x^2\), \(Q_x=y^2\). Not equal: no.</p>`],String.raw`No`),
@@ -296,7 +302,11 @@ String.raw`<p><b>Dot.</b> \(\mathbf F\cdot\mathbf n=2xz+y^2\).</p>`,
 String.raw`<p><b>Symmetry.</b> \(\iint xz\,dS=0\) (odd in \(x\)). \(\iint y^2\,dS=\frac13\iint(x^2+y^2+z^2)\,dS=\frac13\cdot4\pi\).</p>`],String.raw`\(\frac{4\pi}{3}\)`),
 E("Example 3","Flux through a graph",String.raw`<p>Find the upward flux of \(\mathbf F=\langle x,y,z\rangle\) through \(z=1-x^2-y^2\), \(z\ge0\).</p>`,
 [String.raw`<p><b>Formula.</b> \(g_x=-2x\), \(g_y=-2y\): \(-P g_x-Qg_y+R=2x^2+2y^2+1-x^2-y^2=1+x^2+y^2\).</p>`,
-String.raw`<p><b>Polar.</b> \(\int_0^{2\pi}\int_0^1(1+r^2)r\,dr\,d\theta=2\pi\cdot\frac34=\frac{3\pi}{2}\).</p>`],String.raw`\(\frac{3\pi}{2}\)`)],
+String.raw`<p><b>Polar.</b> \(\int_0^{2\pi}\int_0^1(1+r^2)r\,dr\,d\theta=2\pi\cdot\frac34=\frac{3\pi}{2}\).</p>`],String.raw`\(\frac{3\pi}{2}\)`),
+E("Example 4","Flux with a downward normal",String.raw`<p>Find the flux of \(\mathbf F=\langle x,y,z\rangle\) through the part of \(z=x^2+y^2\) with \(z\le1\), oriented with the normal pointing down.</p>`,
+[String.raw`<p><b>Normal for a graph.</b> Upward is \(\langle-g_x,-g_y,1\rangle=\langle-2x,-2y,1\rangle\). Downward flips every sign: \(\langle2x,2y,-1\rangle\).</p>`,
+String.raw`<p><b>Dot product on the surface.</b> \(\mathbf F\cdot\langle2x,2y,-1\rangle=2x^2+2y^2-z=2x^2+2y^2-(x^2+y^2)=x^2+y^2\).</p>`,
+String.raw`<p><b>Integrate over the shadow.</b> The shadow is the unit disk. In polar: \(\int_0^{2\pi}\int_0^1r^2\cdot r\,dr\,d\theta=\frac\pi2\).</p>`],String.raw`\(\frac\pi2\)`)],
 problems:[
 E("Problem 1","",String.raw`<p>Evaluate \(\iint_Sx^2\,dS\) over the unit sphere.</p>`,
 [String.raw`<p><b>Use symmetry, then \(x^2+y^2+z^2=1\) on the sphere.</b> By symmetry it is \(\frac13\iint(x^2+y^2+z^2)\,dS=\frac13\cdot4\pi\).</p>`],String.raw`\(\frac{4\pi}{3}\)`),
@@ -326,7 +336,8 @@ body:String.raw`
 <figure class="figure"><svg viewBox="0 0 360 170" role="img" aria-label="A dome and a flat disk sharing the same boundary circle, normal pointing up, boundary counterclockwise"><path class="zl" d="M35 130 Q120 0 205 130"/><ellipse class="a" cx="120" cy="130" rx="85" ry="22"/><path class="af" d="M112 146 L127 152 L112 158Z"/><line class="a" x1="120" y1="68" x2="120" y2="22"/><path class="af" d="M120 18 l-6 11 l12 0Z"/><text x="128" y="30">n</text><text x="30" y="166">C counterclockwise from above</text><ellipse class="zl" cx="285" cy="110" rx="60" ry="17"/><path class="af" d="M278 121 L293 127 L278 133Z"/><line class="a" x1="285" y1="110" x2="285" y2="62"/><path class="af" d="M285 58 l-6 11 l12 0Z"/><text x="245" y="150">same C, flat disk</text></svg><figcaption>Both surfaces have the same edge \(C\), so both give the same \(\iint\operatorname{curl}\mathbf F\cdot d\mathbf S\). Pick the flat one.</figcaption></figure>
 <h3>Three ways exams use it</h3>
 <div class="note"><span class="lab">Patterns</span><ol><li><b>Loop to surface.</b> A hard line integral round a curve becomes an easy flux, often because the curl is simple or constant (2026 Calc 4 A2).</li><li><b>Surface to surface.</b> \(\iint\operatorname{curl}\mathbf F\cdot d\mathbf S\) over a dome equals the same over the flat disk with the same edge (2024 Calc 4 Problem 3).</li><li><b>Open curve: close it.</b> Add a segment to make a closed loop, use Stokes, then subtract the segment you added (2026 Calc 4 B1).</li></ol></div>
-<p>When the curve lies on a plane, the flat piece of that plane inside the curve is almost always the surface to use: \(\mathbf n\) is constant there.</p>`,
+<p>When the curve lies on a plane, the flat piece of that plane inside the curve is almost always the surface to use: \(\mathbf n\) is constant there.</p>
+<p><b>Why any surface with that boundary gives the same answer.</b> Two surfaces \(S_1,S_2\) with the same edge, both oriented to match it, are each equal to \(\oint_C\mathbf F\cdot d\mathbf r\) by Stokes, so they are equal to each other. Another way to see it: together they close up a solid, and \(\operatorname{div}(\operatorname{curl}\mathbf F)=0\), so by the divergence theorem the flux of \(\operatorname{curl}\mathbf F\) out of that closed surface is 0.</p>`,
 formulas:[["Stokes","\\(\\oint_C\\mathbf F\\cdot d\\mathbf r=\\iint_S\\operatorname{curl}\\mathbf F\\cdot d\\mathbf S\\)"],["Orientation","upward normal \\(\\leftrightarrow\\) counterclockwise from above"]],
 examples:[
 E("Example 1","Loop to a flat surface",String.raw`<p>Evaluate \(\oint_C\mathbf F\cdot d\mathbf r\) for \(\mathbf F=\langle-y^2,x,z^2\rangle\), where \(C\) is where the plane \(y+z=2\) meets the cylinder \(x^2+y^2=1\), counterclockwise from above.</p>`,
@@ -367,7 +378,9 @@ body:String.raw`
 <p>For the inverse square field \(\mathbf F=\frac{\mathbf r}{|\mathbf r|^3}\), \(\operatorname{div}\mathbf F=0\) away from the origin, but the flux through any sphere round the origin is \(4\pi\). So for a closed surface:</p>
 <div class="key"><span class="lab">Flux of the inverse square field</span>
 <p>\(0\) if the surface does not enclose the origin; \(4\pi\) if it does (cut out a small sphere and use the theorem on the region in between).</p></div>
-<p>This is the 3D version of the field with a hole in 16.3.</p>`,
+<p>This is the 3D version of the field with a hole in 16.3.</p>
+<h3>Solids with a hole</h3>
+<p>The divergence theorem also holds for a solid between two closed surfaces, like a thick spherical shell. The boundary has two pieces, and both are oriented away from the solid: outward on the outer surface, <b>toward the centre</b> on the inner one. So \(\iiint_E\operatorname{div}\mathbf F\,dV=(\text{flux out through the outer surface})-(\text{flux out through the inner surface})\), with both fluxes measured pointing away from the origin. This is how a field with a singularity at the centre is handled.</p>`,
 formulas:[["Divergence theorem","\\(\\iint_S\\mathbf F\\cdot d\\mathbf S=\\iiint_E\\nabla\\cdot\\mathbf F\\,dV\\)"],["Open surface","flux \\(=\\iiint\\nabla\\cdot\\mathbf F\\,dV-\\) lid"],["Inverse square","flux \\(=4\\pi\\) or \\(0\\)"]],
 examples:[
 E("Example 1","Through a sphere",String.raw`<p>Find the outward flux of \(\mathbf F=\langle x^3,y^3,z^3\rangle\) through the unit sphere.</p>`,
@@ -377,7 +390,12 @@ E("Example 2","Add a lid",String.raw`<p>Find the upward flux of \(\mathbf F=\lan
 [String.raw`<p><b>Close it.</b> Add the unit disk \(D\) at \(z=0\), outward normal \(-\mathbf k\).</p>`,
 String.raw`<p><b>Volume part.</b> \(\operatorname{div}\mathbf F=2\). Volume under the paraboloid \(=\frac\pi2\) (15.3 Example 2). So \(\iiint2\,dV=\pi\).</p>`,
 String.raw`<p><b>Lid.</b> \(\mathbf F\cdot(-\mathbf k)=-1\), flux \(-\pi\).</p>`,
-String.raw`<p><b>Subtract.</b> \(\pi-(-\pi)=2\pi\).</p>`],String.raw`\(2\pi\)`)],
+String.raw`<p><b>Subtract.</b> \(\pi-(-\pi)=2\pi\).</p>`],String.raw`\(2\pi\)`),
+E("Example 3","A shell, and what the centre hides",String.raw`<p>\(\mathbf F=\dfrac{\mathbf r}{|\mathbf r|^3}+\mathbf r\), with \(\mathbf r=\langle x,y,z\rangle\). Find the flux out through the sphere of radius \(a\), then check the divergence theorem on the shell \(1\le|\mathbf r|\le2\).</p>`,
+[String.raw`<p><b>Flux through a sphere of radius \(a\).</b> On it, \(\mathbf n=\mathbf r/a\), so \(\mathbf F\cdot\mathbf n=\frac1{a^2}+a\). Times the area \(4\pi a^2\): \(4\pi+4\pi a^3\).</p>`,
+String.raw`<p><b>Divergence.</b> \(\operatorname{div}\frac{\mathbf r}{|\mathbf r|^3}=0\) away from the origin (16.5), and \(\operatorname{div}\mathbf r=3\). So \(\operatorname{div}\mathbf F=3\) in the shell.</p>`,
+String.raw`<p><b>Both sides for the shell.</b> \(\iiint3\,dV=3\cdot\frac{4\pi}3(8-1)=28\pi\). Outer minus inner flux: \((4\pi+32\pi)-(4\pi+4\pi)=28\pi\). They agree.</p>`,
+String.raw`<p><b>What it shows.</b> The inverse square part sends \(4\pi\) through every sphere, yet adds nothing in the shell. Its source is all at the origin, which the shell leaves out. That is why you can't apply the theorem to the whole ball here.</p>`],String.raw`Flux through radius \(a\) is \(4\pi+4\pi a^3\); both sides give \(28\pi\) on the shell`)],
 problems:[
 E("Problem 1","",String.raw`<p>Find the outward flux of \(\mathbf F=\langle3x,xy,2xz\rangle\) through the cube \([0,1]^3\).</p>`,
 [String.raw`<p><b>Divergence first.</b> \(\operatorname{div}\mathbf F=3+x+2x=3+3x\).</p>`,String.raw`<p><b>Integrate over the cube.</b> \(\int_0^1(3+3x)\,dx=\frac92\).</p>`],String.raw`\(\frac92\)`),
