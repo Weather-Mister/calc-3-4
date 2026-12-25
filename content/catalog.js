@@ -56,7 +56,7 @@ window.CATALOG = {
           ["11.10", "Taylor and Maclaurin series"],
           ["11.11", "Applications of Taylor polynomials"] ] } ] },
     { id: "ex", name: "Exam practice", color: "ex",
-      blurb: "Every past paper in full, in order, with a timer, and two mock papers.",
+      blurb: "Every past paper in full, in order, with a timer, and four mock papers.",
       chapters: [
         { n: 90, label: "Exam practice", title: "Past papers and mock exams", sections: [
           ["90.1", "How the exams work"],
@@ -64,9 +64,11 @@ window.CATALOG = {
           ["90.3", "2025 Calc 3 paper (April 2025)"],
           ["90.4", "2024 Calc 3 paper"],
           ["90.5", "Mock Calc 3 paper"],
+          ["90.10", "Mock Calc 3 paper (B)"],
           ["90.6", "2026 Calc 4 paper (June 2026)"],
           ["90.7", "2025 Calc 4 paper (June 2025)"],
           ["90.8", "2024 Calc 4 paper"],
-          ["90.9", "Mock Calc 4 paper"] ] } ] }
+          ["90.9", "Mock Calc 4 paper"],
+          ["90.11", "Mock Calc 4 paper (B)"] ] } ] }
   ]
 };

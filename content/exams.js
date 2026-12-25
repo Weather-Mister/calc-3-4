@@ -1,4 +1,4 @@
-/* Every past exam question (Group 05-09 papers, NTU Calculus A, 2024 to 2026), with worked solutions written for this site, plus two mock papers.
+/* Every past exam question (Group 05-09 papers, NTU Calculus A, 2024 to 2026), with worked solutions written for this site, plus four mock papers.
  Each question is used twice: inside the section that teaches it (Problems tab) and in Exam practice, in paper order. */
 (function(){
 const X = window.EXAMS = {};
@@ -26,7 +26,7 @@ ans:String.raw`\(12\) (Jacobian \(\tfrac16\))`};
 X["x26c3b1"]={id:"x26c3b1",exam:true,mock:false,paper:"c3-2026",ref:"2026 Calc 3 \u00b7 B1",title:"continuity, partials from the definition, chain rule failing",size:"Big question",pts:"12 points",
 q:String.raw`<p>\(f(x,y) = \dfrac{x^2(x^2+y^2)}{(2x^2+y^4)^{3/2}}\) for \((x,y) \ne (0,0)\), and \(f(0,0) = 0\).</p>
 <ol class="parts"><li>(6%) Is \(f\) continuous at \((0,0)\)?</li><li>(4%) Find \(f_x(0,0)\) and \(f_y(0,0)\) from the definition, if they exist.</li><li>(2%) Let \(g(t) = f(t,t)\). Is \(g\) continuous at \(0\)? Find \(g'(0)\) if it exists. Can the chain rule be used to find \(g'(0)\)?</li></ol>`,
-steps:[String.raw`<p><b>(a) Easy path first.</b> Along \(x=0\), \(f=0\), so if the limit exists it must be \(0\).</p>`,String.raw`<p><b>(a) Choose a path that balances the bottom.</b> The bottom has \(2x^2\) and \(y^4\). They are the same size when \(x\sim y^2\), so try \(x=t^2,\ y=t\): \[f=\frac{t^4(t^4+t^2)}{(2t^4+t^4)^{3/2}}=\frac{t^6(1+t^2)}{3\sqrt3\,t^6}\to\frac{1}{3\sqrt3}.\]</p>`,String.raw`<p><b>(a) Conclude.</b> Two paths give \(0\) and \(\frac{1}{3\sqrt3}\), so the limit does not exist and \(f\) is <b>not continuous</b> at the origin.</p>`,String.raw`<p><b>(b) \(f_x\) from the definition.</b> \(f(h,0)=\frac{h^4}{(2h^2)^{3/2}}=\frac{h^4}{2\sqrt2\,|h|^3}\), so \(\frac{f(h,0)-0}{h}=\frac{h}{2\sqrt2\,|h|}\). That is \(+\frac{1}{2\sqrt2}\) for \(h\gt0\) and \(-\frac{1}{2\sqrt2}\) for \(h\lt0\). The two sides differ, so \(f_x(0,0)\) <b>does not exist</b>.</p>`,String.raw`<p><b>(b) \(f_y\).</b> \(f(0,h)=0\) for every \(h\), so \(f_y(0,0)=\lim\frac{0}{h}=0\).</p>`,String.raw`<p><b>(c) \(g(t)=f(t,t)\).</b> \(g(t)=\frac{2t^4}{(2t^2+t^4)^{3/2}}=\frac{2t^4}{|t|^3(2+t^2)^{3/2}}\to0=g(0)\), so \(g\) is continuous. But \(\frac{g(t)}{t}\to\pm\frac{2}{2^{3/2}}=\pm\frac{1}{\sqrt2}\) from the two sides, so \(g'(0)\) does not exist.</p>`,String.raw`<p><b>(c) Why no chain rule.</b> The chain rule needs \(f\) differentiable at \((0,0)\). Here \(f\) is not even continuous there, so the chain rule cannot be used.</p>`],
+steps:[String.raw`<p><b>(a) Easy path first.</b> Along \(x=0\), \(f=0\), so if the limit exists it must be \(0\).</p>`,String.raw`<p><b>(a) Choose a path that balances the bottom.</b> The bottom has \(2x^2\) and \(y^4\). They are the same size when \(x\sim y^2\), so try \(x=t^2,\ y=t\): \[\begin{aligned}f&=\frac{t^4(t^4+t^2)}{(2t^4+t^4)^{3/2}}\\&=\frac{t^6(1+t^2)}{3\sqrt3\,t^6}\to\frac{1}{3\sqrt3}.\end{aligned}\]</p>`,String.raw`<p><b>(a) Conclude.</b> Two paths give \(0\) and \(\frac{1}{3\sqrt3}\), so the limit does not exist and \(f\) is <b>not continuous</b> at the origin.</p>`,String.raw`<p><b>(b) \(f_x\) from the definition.</b> \(f(h,0)=\frac{h^4}{(2h^2)^{3/2}}=\frac{h^4}{2\sqrt2\,|h|^3}\), so \(\frac{f(h,0)-0}{h}=\frac{h}{2\sqrt2\,|h|}\). That is \(+\frac{1}{2\sqrt2}\) for \(h\gt0\) and \(-\frac{1}{2\sqrt2}\) for \(h\lt0\). The two sides differ, so \(f_x(0,0)\) <b>does not exist</b>.</p>`,String.raw`<p><b>(b) \(f_y\).</b> \(f(0,h)=0\) for every \(h\), so \(f_y(0,0)=\lim\frac{0}{h}=0\).</p>`,String.raw`<p><b>(c) \(g(t)=f(t,t)\).</b> \(g(t)=\frac{2t^4}{(2t^2+t^4)^{3/2}}=\frac{2t^4}{|t|^3(2+t^2)^{3/2}}\to0=g(0)\), so \(g\) is continuous. But \(\frac{g(t)}{t}\to\pm\frac{2}{2^{3/2}}=\pm\frac{1}{\sqrt2}\) from the two sides, so \(g'(0)\) does not exist.</p>`,String.raw`<p><b>(c) Why no chain rule.</b> The chain rule needs \(f\) differentiable at \((0,0)\). Here \(f\) is not even continuous there, so the chain rule cannot be used.</p>`],
 ans:String.raw`(a) not continuous: the limit along \(x=t^2,y=t\) is \(\tfrac{1}{3\sqrt3}\ne0\) &nbsp;(b) \(f_x(0,0)\) does not exist, \(f_y(0,0)=0\) &nbsp;(c) \(g'(0)\) does not exist`};
 X["x26c3b2"]={id:"x26c3b2",exam:true,mock:false,paper:"c3-2026",ref:"2026 Calc 3 \u00b7 B2",title:"Lagrange on an ellipsoid",size:"Big question",pts:"12 points",
 q:String.raw`<p>\(f(x,y,z) = xy - yz\) subject to \(2x^2 + 2y^2 + z^2 = 12\). (a) (4%) Write the four Lagrange equations. (b) (8%) Find the absolute maximum and where it occurs.</p>`,
@@ -83,7 +83,7 @@ ans:String.raw`(a) does not exist &nbsp;(b) \(0\)`};
 X["x24c3p2"]={id:"x24c3p2",exam:true,mock:false,paper:"c3-2024",ref:"2024 Calc 3 \u00b7 Problem 2",title:"implicit partials, gradient from a constrained max, linear approximation",size:"Big question",pts:"13 points",
 q:String.raw`<p>The surface \(S: \sin(xyz) = x + 2y + 3z\) passes through \((2,-1,0)\). Near this point, \(S\) defines \(z = z(x,y)\) and also \(y = y(x,z)\).</p>
 <ol class="parts"><li>Find \(\dfrac{\partial z}{\partial x}\) and \(\dfrac{\partial y}{\partial x}\) at \((2,-1,0)\).</li><li>A differentiable \(f(x,y,z)\), restricted to \(S\), has a local maximum at \((2,-1,0)\), with \(f(2,-1,0) = 8\) and \(f_x(2,-1,0) = 2\). Find \(\nabla f(2,-1,0)\) and estimate \(f(1.99, -0.99, 0.01)\).</li></ol>`,
-steps:[String.raw`<p><b>Set it up as a level surface.</b> Move everything to one side: \(g(x,y,z)=\sin(xyz)-x-2y-3z=0\). Implicit differentiation then works the same way for any pair of variables.</p>`,String.raw`<p><b>Partials of \(g\) at the point.</b> At \((2,-1,0)\), \(xyz=0\) so \(\cos(xyz)=1\): \[\begin{aligned}g_x&=yz\cos(xyz)-1=-1,\\g_y&=xz\cos(xyz)-2=-2,\\g_z&=xy\cos(xyz)-3=-5.\end{aligned}\]</p>`,String.raw`<p><b>(a) Implicit formulas.</b> Holding \(y\) fixed, \(\dfrac{\partial z}{\partial x}=-\dfrac{g_x}{g_z}=-\dfrac{-1}{-5}=-\dfrac15\). Holding \(z\) fixed, \(\dfrac{\partial y}{\partial x}=-\dfrac{g_x}{g_y}=-\dfrac{-1}{-2}=-\dfrac12\).</p>`,String.raw`<p><b>(b) Why Lagrange appears.</b> \(f\) has a local max on the surface \(g=0\), so at that point \(\nabla f\) must be parallel to the normal \(\nabla g\): \(\nabla f=\lambda\nabla g=\lambda\langle-1,-2,-5\rangle\).</p>`,String.raw`<p><b>(b) Find \(\lambda\) from the one known partial.</b> \(f_x=2=-\lambda\), so \(\lambda=-2\) and \(\nabla f(2,-1,0)=\langle2,4,10\rangle\).</p>`,String.raw`<p><b>(b) Linear approximation.</b> The step from \((2,-1,0)\) is \(\langle-0.01,\,0.01,\,0.01\rangle\): \[\begin{aligned}f&\approx8+2(-0.01)+4(0.01)+10(0.01)\\&=8.12.\end{aligned}\]</p>`],
+steps:[String.raw`<p><b>Set it up as a level surface.</b> Move everything to one side: \(g(x,y,z)=\sin(xyz)-x-2y-3z=0\). Implicit differentiation then works the same way for any pair of variables.</p>`,String.raw`<p><b>Partials of \(g\) at the point.</b> At \((2,-1,0)\), \(xyz=0\) so \(\cos(xyz)=1\): \[\begin{aligned}g_x&=yz\cos(xyz)-1=-1,\\g_y&=xz\cos(xyz)-2=-2,\\g_z&=xy\cos(xyz)-3=-5.\end{aligned}\]</p>`,String.raw`<p><b>(a) Implicit formulas.</b> Holding \(y\) fixed, \(\dfrac{\partial z}{\partial x}=-\dfrac{g_x}{g_z}=-\dfrac{-1}{-5}=-\dfrac15\). Holding \(z\) fixed, \(\dfrac{\partial y}{\partial x}=-\dfrac{g_x}{g_y}=-\dfrac{-1}{-2}=-\dfrac12\).</p>`,String.raw`<p><b>(b) Why Lagrange appears.</b> \(f\) has a local max on the surface \(g=0\), so at that point \(\nabla f\) must be parallel to the normal \(\nabla g\): \(\nabla f=\lambda\nabla g=\lambda\langle-1,-2,-5\rangle\).</p>`,String.raw`<p><b>(b) Find \(\lambda\) from the one known partial.</b> \(f_x=2=-\lambda\), so \(\lambda=-2\) and \(\nabla f(2,-1,0)=\langle2,4,10\rangle\).</p>`,String.raw`<p><b>(b) Linear approximation.</b> The step from \((2,-1,0)\) is \(\langle-0.01,\,0.01,\,0.01\rangle\): \[\begin{aligned}f&\approx8+2(-0.01)\\&\quad+4(0.01)+10(0.01)\\&=8.12.\end{aligned}\]</p>`],
 ans:String.raw`(a) \(\partial z/\partial x=-\tfrac15\), \(\partial z/\partial y=-\tfrac12\) &nbsp;(b) \(\nabla f(2,-1,0)=\langle2,4,10\rangle\) &nbsp;(c) \(f(1.99,-0.99,0.01)\approx8.12\)`};
 X["x24c3p3"]={id:"x24c3p3",exam:true,mock:false,paper:"c3-2024",ref:"2024 Calc 3 \u00b7 Problem 3",title:"chain rule twice, then the second derivative test",size:"Big question",pts:"18 points",
 q:String.raw`<p>\(F(x,y)\) has continuous second partials with \(F(0,2) = 5\), \(F_x(0,2) = -3\), \(F_y(0,2) = -2\), \(F_{xx}(0,2) = -1\), \(F_{xy}(0,2) = 3\), \(F_{yy}(0,2) = -2\). A curve is \(x = 3\cos t\), \(y = 2\sin t\), \(z = F(x,y)\).</p>
@@ -245,6 +245,62 @@ X["m4f"]={id:"m4f",exam:false,mock:true,paper:"m4",ref:"Mock Calc 4 \u00b7 B3",t
 q:String.raw`<p>\(\mathbf F = \dfrac{\langle x,y,z\rangle}{(x^2+y^2+z^2)^{3/2}}\). (a) Find the outward flux through the sphere of radius 5 directly. (b) Why can't the divergence theorem be used on the solid ball? (c) Find the flux through any closed surface that doesn't enclose the origin, and through any that does.</p>`,
 steps:[String.raw`<p><b>(a) Directly.</b> On the sphere of radius 5, \(\mathbf n=\frac{\mathbf r}{5}\), so \(\mathbf F\cdot\mathbf n=\frac{|\mathbf r|^2}{|\mathbf r|^3\cdot5}=\frac{25}{125\cdot5}=\frac{1}{25}\), constant. Area \(100\pi\): flux \(4\pi\).</p>`,String.raw`<p><b>(b) Why not the divergence theorem.</b> \(\mathbf F\) is undefined at the origin, which is inside the ball. (Away from it \(\nabla\cdot\mathbf F=0\), so a careless use would give \(0\), which is wrong.)</p>`,String.raw`<p><b>(c) Not enclosing the origin.</b> The theorem applies and \(\nabla\cdot\mathbf F=0\): flux \(0\).</p>`,String.raw`<p><b>(c) Enclosing it.</b> Cut out a small sphere around the origin. The region between has zero divergence, so the flux out of the surface equals the flux out of the small sphere: \(4\pi\).</p>`],
 ans:String.raw`(a) \(4\pi\) (c) \(0\) and \(4\pi\)`};
+X["n3a"]={id:"n3a",exam:false,mock:true,paper:"n3",ref:"Mock Calc 3 (B) \u00b7 A1",title:"gradient, rate and tangent plane",size:"Short question",pts:"12 points",
+q:String.raw`<p>\(f(x,y)=x^2y+e^{xy}\). (a) Find \(\nabla f(1,0)\). (b) Find the rate of change of \(f\) at \((1,0)\) in the direction of \(\langle3,4\rangle\). (c) Find the tangent plane to \(z=f(x,y)\) at the point above \((1,0)\).</p>`,
+steps:[String.raw`<p><b>(a) Partials.</b> \(f_x=2xy+ye^{xy}\), \(f_y=x^2+xe^{xy}\). At \((1,0)\): \(\nabla f=\langle0,2\rangle\).</p>`,String.raw`<p><b>(b) Unit direction first.</b> \(\mathbf u=\frac15\langle3,4\rangle\), so \(D_{\mathbf u}f=\frac{0\cdot3+2\cdot4}{5}=\frac85\).</p>`,String.raw`<p><b>(c) Height and slopes.</b> \(f(1,0)=0+1=1\), slopes \(0\) and \(2\): \(z=1+2y\).</p>`],
+ans:String.raw`(a) \(\langle0,2\rangle\) (b) \(\frac85\) (c) \(z=1+2y\)`};
+X["n3b"]={id:"n3b",exam:false,mock:true,paper:"n3",ref:"Mock Calc 3 (B) \u00b7 A2",title:"chain rule with two parameters",size:"Short question",pts:"12 points",
+q:String.raw`<p>\(w=x^2+yz\) with \(x=st\), \(y=s+t\), \(z=s-t\). Find \(\frac{\partial w}{\partial s}\) and \(\frac{\partial w}{\partial t}\) at \((s,t)=(1,2)\), and check by substituting first.</p>`,
+steps:[String.raw`<p><b>Values at the point.</b> \(x=2\), \(y=3\), \(z=-1\); \(w_x=2x=4\), \(w_y=z=-1\), \(w_z=y=3\).</p>`,String.raw`<p><b>Chain rule for \(s\).</b> \(w_s=w_x\,t+w_y\cdot1+w_z\cdot1=8-1+3=10\).</p>`,String.raw`<p><b>Chain rule for \(t\).</b> \(w_t=w_x\,s+w_y\cdot1+w_z\cdot(-1)=4-1-3=0\).</p>`,String.raw`<p><b>Check.</b> \(w=s^2t^2+s^2-t^2\): \(w_s=2st^2+2s=10\), \(w_t=2s^2t-2t=0\).</p>`],
+ans:String.raw`\(w_s=10\), \(w_t=0\)`};
+X["n3c"]={id:"n3c",exam:false,mock:true,paper:"n3",ref:"Mock Calc 3 (B) \u00b7 A3",title:"reverse the order",size:"Short question",pts:"12 points",
+q:String.raw`<p>Evaluate \(\displaystyle\int_0^2\int_{y/2}^{1}\cos(x^2)\,dx\,dy\). Sketch the region first.</p>`,
+steps:[String.raw`<p><b>Why reverse.</b> \(\cos(x^2)\) has no elementary antiderivative in \(x\).</p>`,String.raw`<p><b>Region.</b> \(\frac y2\le x\le1\), \(0\le y\le2\) is the triangle \(0\le y\le2x\), \(0\le x\le1\).</p>`,String.raw`<p><b>New order.</b> \(\int_0^1\int_0^{2x}\cos(x^2)\,dy\,dx=\int_0^12x\cos(x^2)\,dx=\sin1\).</p>`],
+ans:String.raw`\(\sin1\)`};
+X["n3d"]={id:"n3d",exam:false,mock:true,paper:"n3",ref:"Mock Calc 3 (B) \u00b7 A4",title:"polar over an off-centre disk",size:"Short question",pts:"14 points",
+q:String.raw`<p>Evaluate \(\iint_D(x^2+y^2)^{3/2}\,dA\), where \(D\) is the disk \((x-1)^2+y^2\le1\).</p>`,
+steps:[String.raw`<p><b>The disk in polar.</b> \(r^2\le2r\cos\theta\), so \(0\le r\le2\cos\theta\), \(-\frac\pi2\le\theta\le\frac\pi2\).</p>`,String.raw`<p><b>Integrand.</b> \((r^2)^{3/2}\cdot r=r^4\).</p>`,String.raw`<p><b>Inner.</b> \(\int_0^{2\cos\theta}r^4\,dr=\frac{32}5\cos^5\theta\).</p>`,String.raw`<p><b>Outer.</b> \(\int_{-\pi/2}^{\pi/2}\cos^5\theta\,d\theta=\frac{16}{15}\) (write \(\cos^5=(1-\sin^2)^2\cos\)), so the answer is \(\frac{32}5\cdot\frac{16}{15}=\frac{512}{75}\).</p>`],
+ans:String.raw`\(\frac{512}{75}\)`};
+X["n3e"]={id:"n3e",exam:false,mock:true,paper:"n3",ref:"Mock Calc 3 (B) \u00b7 B1",title:"classify, then absolute extremes",size:"Big question",pts:"15 points",
+q:String.raw`<p>\(f(x,y)=x^3-3x+y^3-3y\). (a) Find and classify all critical points. (b) Find the absolute max and min of \(f\) on the square \(0\le x\le2\), \(0\le y\le2\).</p>`,
+steps:[String.raw`<p><b>(a) Critical points.</b> \(f_x=3x^2-3=0\), \(f_y=3y^2-3=0\): \(x,y=\pm1\), four points.</p>`,String.raw`<p><b>(a) Test.</b> \(f_{xx}=6x\), \(f_{yy}=6y\), \(f_{xy}=0\), \(D=36xy\). \((1,1)\): local min \(-4\). \((-1,-1)\): local max \(4\). \((1,-1)\), \((-1,1)\): saddles.</p>`,String.raw`<p><b>(b) Split it.</b> \(f=g(x)+g(y)\) with \(g(t)=t^3-3t\). On \([0,2]\), \(g\) goes from \(g(1)=-2\) (lowest) to \(g(2)=2\) (highest).</p>`,String.raw`<p><b>(b) Answer.</b> Max \(4\) at \((2,2)\); min \(-4\) at \((1,1)\), the interior critical point.</p>`],
+ans:String.raw`(a) min \((1,1)\), max \((-1,-1)\), saddles \((\pm1,\mp1)\) (b) max 4, min \(-4\)`};
+X["n3f"]={id:"n3f",exam:false,mock:true,paper:"n3",ref:"Mock Calc 3 (B) \u00b7 B2",title:"Lagrange on a sphere",size:"Big question",pts:"15 points",
+q:String.raw`<p>(a) Write the Lagrange equations for the extremes of \(f=x+2y+2z\) on \(x^2+y^2+z^2=9\). (b) Find the max and min and where they occur. (c) Explain the answer with a dot product.</p>`,
+steps:[String.raw`<p><b>(a)</b> \(1=2\lambda x\), \(2=2\lambda y\), \(2=2\lambda z\), \(x^2+y^2+z^2=9\).</p>`,String.raw`<p><b>(b) Solve.</b> \((x,y,z)=\frac1{2\lambda}(1,2,2)\). The constraint gives \(\frac{9}{4\lambda^2}=9\), \(\lambda=\pm\frac12\): points \(\pm(1,2,2)\). Max \(9\) at \((1,2,2)\), min \(-9\) at \((-1,-2,-2)\).</p>`,String.raw`<p><b>(c)</b> \(f=\langle1,2,2\rangle\cdot\langle x,y,z\rangle\le3\cdot3=9\), with equality when the vectors point the same way.</p>`],
+ans:String.raw`Max 9 at \((1,2,2)\), min \(-9\)`};
+X["n3g"]={id:"n3g",exam:false,mock:true,paper:"n3",ref:"Mock Calc 3 (B) \u00b7 B3",title:"a bowl with a lid, density z",size:"Big question",pts:"20 points",
+q:String.raw`<p>A solid lies between \(z=x^2+y^2\) and \(z=4\), with density \(\delta=z\). (a) Set up its mass in cylindrical coordinates. (b) Find the mass. (c) Find the centre of mass.</p>`,
+steps:[String.raw`<p><b>(a)</b> Shadow \(r\le2\): \(m=\int_0^{2\pi}\int_0^2\int_{r^2}^4z\,r\,dz\,dr\,d\theta\).</p>`,String.raw`<p><b>(b)</b> Inner \(\frac{16-r^4}2\). Then \(2\pi\int_0^2\frac{(16-r^4)r}{2}\,dr=\pi\left(32-\frac{32}3\right)=\frac{64\pi}3\).</p>`,String.raw`<p><b>(c) Moment.</b> \(\iiint z\cdot z\,dV=2\pi\int_0^2\frac{64-r^6}{3}r\,dr=\frac{2\pi}3(128-32)=64\pi\).</p>`,String.raw`<p><b>(c) Divide; symmetry gives \(\bar x=\bar y=0\).</b> \(\bar z=\frac{64\pi}{64\pi/3}=3\). Centre \((0,0,3)\), above the middle height 2 because the top is heavier.</p>`],
+ans:String.raw`\(m=\frac{64\pi}3\), centre \((0,0,3)\)`};
+X["n4a"]={id:"n4a",exam:false,mock:true,paper:"n4",ref:"Mock Calc 4 (B) \u00b7 A1",title:"use a potential",size:"Short question",pts:"12 points",
+q:String.raw`<p>\(\mathbf F=\langle2xy+z^2,\ x^2,\ 2xz\rangle\). Find \(\int_C\mathbf F\cdot d\mathbf r\) along the helix \(\langle\cos t,\sin t,t\rangle\), \(0\le t\le\pi\).</p>`,
+steps:[String.raw`<p><b>Test.</b> \(\operatorname{curl}\mathbf F=\langle0-0,\ 2z-2z,\ 2x-2x\rangle=\mathbf0\) on \(\mathbb R^3\): conservative.</p>`,String.raw`<p><b>Potential.</b> \(f=x^2y+xz^2\).</p>`,String.raw`<p><b>Ends.</b> From \((1,0,0)\) to \((-1,0,\pi)\): \(f=-\pi^2\) minus \(0\).</p>`],
+ans:String.raw`\(-\pi^2\)`};
+X["n4b"]={id:"n4b",exam:false,mock:true,paper:"n4",ref:"Mock Calc 4 (B) \u00b7 A2",title:"Green on a disk",size:"Short question",pts:"12 points",
+q:String.raw`<p>Evaluate \(\oint_C(x^2-y^3)\,dx+(x^3+y^2)\,dy\), \(C\) the circle \(x^2+y^2=4\), counterclockwise.</p>`,
+steps:[String.raw`<p><b>Green.</b> \(Q_x-P_y=3x^2+3y^2=3r^2\).</p>`,String.raw`<p><b>Polar.</b> \(\int_0^{2\pi}\int_0^23r^2\cdot r\,dr\,d\theta=2\pi\cdot12=24\pi\).</p>`],
+ans:String.raw`\(24\pi\)`};
+X["n4c"]={id:"n4c",exam:false,mock:true,paper:"n4",ref:"Mock Calc 4 (B) \u00b7 A3",title:"three series",size:"Short question",pts:"12 points",
+q:String.raw`<p>Absolutely convergent, conditionally convergent or divergent? State the requirements of each test. (a) \(\sum\frac{(-1)^nn}{n^2+1}\) (b) \(\sum\frac{n^3}{3^n}\) (c) \(\sum_{n\ge2}\frac1{n\ln n}\)</p>`,
+steps:[String.raw`<p><b>(a)</b> \(\frac n{n^2+1}\) behaves like \(\frac1n\) (limit comparison, ratio \(\to1\)): not absolutely. Alternating test: positive, decreasing for \(n\ge1\), \(\to0\). Conditionally convergent.</p>`,String.raw`<p><b>(b)</b> Ratio \(\frac13\left(\frac{n+1}n\right)^3\to\frac13\lt1\): absolutely convergent.</p>`,String.raw`<p><b>(c)</b> Integral test: \(\frac1{x\ln x}\) is positive, continuous, decreasing on \([2,\infty)\); \(\int_2^\infty\frac{dx}{x\ln x}=[\ln\ln x]_2^\infty=\infty\). Divergent.</p>`],
+ans:String.raw`(a) conditionally (b) absolutely (c) divergent`};
+X["n4d"]={id:"n4d",exam:false,mock:true,paper:"n4",ref:"Mock Calc 4 (B) \u00b7 A4",title:"a Maclaurin series three ways",size:"Short question",pts:"12 points",
+q:String.raw`<p>\(f(x)=x^2e^{-x}\). (a) Write its Maclaurin series. (b) Find \(f^{(10)}(0)\). (c) Find \(\displaystyle\lim_{x\to0}\frac{e^{-x}-1+x}{x^2}\).</p>`,
+steps:[String.raw`<p><b>(a)</b> \(x^2\sum\frac{(-x)^n}{n!}=\sum\frac{(-1)^nx^{n+2}}{n!}\).</p>`,String.raw`<p><b>(b)</b> Coefficient of \(x^{10}\): \(n=8\), \(\frac1{8!}\). So \(f^{(10)}(0)=\frac{10!}{8!}=90\).</p>`,String.raw`<p><b>(c)</b> \(e^{-x}-1+x=\frac{x^2}2-\frac{x^3}6+\cdots\), so the limit is \(\frac12\).</p>`],
+ans:String.raw`(b) 90 (c) \(\frac12\)`};
+X["n4e"]={id:"n4e",exam:false,mock:true,paper:"n4",ref:"Mock Calc 4 (B) \u00b7 B1",title:"Stokes on a paraboloid",size:"Big question",pts:"17 points",
+q:String.raw`<p>\(\mathbf F=\langle-y,\ x,\ xz\rangle\), \(S\) the part of \(z=4-x^2-y^2\) with \(z\ge0\), upward. (a) Find \(\operatorname{curl}\mathbf F\). (b) Compute \(\iint_S\operatorname{curl}\mathbf F\cdot d\mathbf S\) directly. (c) Check with Stokes' theorem.</p>`,
+steps:[String.raw`<p><b>(a)</b> \(\langle R_y-Q_z,\ P_z-R_x,\ Q_x-P_y\rangle=\langle0,\ -z,\ 2\rangle\).</p>`,String.raw`<p><b>(b) Upward \(d\mathbf S\) for a graph.</b> \(\langle2x,2y,1\rangle\,dA\). Dot: \(-2yz+2=-2y(4-r^2)+2\).</p>`,String.raw`<p><b>(b) Integrate over \(r\le2\).</b> The \(y\) part is odd and integrates to 0, leaving \(2\cdot4\pi=8\pi\).</p>`,String.raw`<p><b>(c) Stokes.</b> The edge is \(x^2+y^2=4\), \(z=0\), counterclockwise: \(\oint-y\,dx+x\,dy=2\cdot\text{area}=8\pi\). They agree.</p>`],
+ans:String.raw`(a) \(\langle0,-z,2\rangle\) (b), (c) \(8\pi\)`};
+X["n4f"]={id:"n4f",exam:false,mock:true,paper:"n4",ref:"Mock Calc 4 (B) \u00b7 B2",title:"divergence theorem with a lid",size:"Big question",pts:"18 points",
+q:String.raw`<p>\(\mathbf F=\langle xz^2,\ yz^2,\ z^3+1\rangle\). \(E\) is the solid upper half ball of radius 2. (a) Find the outward flux through the closed boundary of \(E\). (b) Find the upward flux through the hemisphere alone.</p>`,
+steps:[String.raw`<p><b>(a) Divergence.</b> \(z^2+z^2+3z^2=5z^2\).</p>`,String.raw`<p><b>(a) Spherical.</b> \(\int_0^{2\pi}\int_0^{\pi/2}\int_0^25\rho^2\cos^2\varphi\,\rho^2\sin\varphi\,d\rho\,d\varphi\,d\theta=5\cdot2\pi\cdot\frac13\cdot\frac{32}5=\frac{64\pi}3\).</p>`,String.raw`<p><b>(b) The flat bottom.</b> On \(z=0\), outward normal \(-\mathbf k\): \(\mathbf F\cdot(-\mathbf k)=-1\), area \(4\pi\), flux \(-4\pi\).</p>`,String.raw`<p><b>(b) Subtract.</b> \(\frac{64\pi}3-(-4\pi)=\frac{76\pi}3\).</p>`],
+ans:String.raw`(a) \(\frac{64\pi}3\) (b) \(\frac{76\pi}3\)`};
+X["n4g"]={id:"n4g",exam:false,mock:true,paper:"n4",ref:"Mock Calc 4 (B) \u00b7 B3",title:"a power series and its sum",size:"Big question",pts:"17 points",
+q:String.raw`<p>\(f(x)=\displaystyle\sum_{n=1}^\infty\frac{(x-2)^n}{n\,3^n}\). (a) Find the radius and interval of convergence. (b) Find \(f'(x)\) in closed form, then \(f(x)\). (c) Use (b) to find \(\sum_{n\ge1}\frac{(-1)^n}{n}\).</p>`,
+steps:[String.raw`<p><b>(a) Ratio.</b> \(\frac{n}{n+1}\cdot\frac{|x-2|}3\to\frac{|x-2|}3\): \(R=3\). At \(x=5\): \(\sum\frac1n\) diverges. At \(x=-1\): \(\sum\frac{(-1)^n}n\) converges. Interval \([-1,5)\).</p>`,String.raw`<p><b>(b) Differentiate term by term.</b> \(f'=\sum_{n\ge1}\frac{(x-2)^{n-1}}{3^n}=\frac13\cdot\frac1{1-\frac{x-2}3}=\frac1{5-x}\).</p>`,String.raw`<p><b>(b) Integrate.</b> \(f=-\ln(5-x)+C\); \(f(2)=0\) gives \(C=\ln3\): \(f=\ln\frac3{5-x}\).</p>`,String.raw`<p><b>(c)</b> At \(x=-1\) the series is \(\sum\frac{(-1)^n}n\), and \(f(-1)=\ln\frac36=-\ln2\). (The formula holds at this endpoint because the series converges there.)</p>`],
+ans:String.raw`(a) \(R=3\), \([-1,5)\) (b) \(\ln\frac{3}{5-x}\) (c) \(-\ln2\)`};
 window.PAPERS = [
 {
 "key": "c3-2026",
@@ -358,7 +414,35 @@ window.PAPERS = [
 "m4e",
 "m4f"
 ]
+},
+{
+"key": "n3",
+"title": "Mock Calc 3 (B)",
+"desc": "A second paper in the same style \u00b7 100 points",
+"ids": [
+"n3a",
+"n3b",
+"n3c",
+"n3d",
+"n3e",
+"n3f",
+"n3g"
+]
+},
+{
+"key": "n4",
+"title": "Mock Calc 4 (B)",
+"desc": "A second paper in the same style \u00b7 100 points",
+"ids": [
+"n4a",
+"n4b",
+"n4c",
+"n4d",
+"n4e",
+"n4f",
+"n4g"
+]
 }
 ];
-window.EXAM_ORDER = ["x26c3a1", "x26c3a2", "x26c3a3", "x26c3a4", "x26c3a5", "x26c3b1", "x26c3b2", "x26c3b3", "x26c3b4", "x25c3a1", "x25c3a2", "x25c3a3", "x25c3a4", "x25c3b1", "x25c3b2", "x25c3b3", "x25c3b4", "x24c3p1", "x24c3p2", "x24c3p3", "x24c3p4", "x24c3p5", "x24c3p6a", "x24c3p6b", "x24c3p7", "x26c4a1", "x26c4a2", "x26c4a3", "x26c4a4", "x26c4b1", "x26c4b2", "x26c4b3", "x26c4b4", "x25c4a1", "x25c4a2", "x25c4a3", "x25c4a4", "x25c4b1", "x25c4b2", "x25c4b3", "x24c4p1", "x24c4p2", "x24c4p3", "x24c4p4", "x24c4p5", "x24c4p6", "m3a", "m3b", "m3c", "m3d", "m3e", "m4a", "m4b", "m4c", "m4d", "m4e", "m4f"];
+window.EXAM_ORDER = ["x26c3a1", "x26c3a2", "x26c3a3", "x26c3a4", "x26c3a5", "x26c3b1", "x26c3b2", "x26c3b3", "x26c3b4", "x25c3a1", "x25c3a2", "x25c3a3", "x25c3a4", "x25c3b1", "x25c3b2", "x25c3b3", "x25c3b4", "x24c3p1", "x24c3p2", "x24c3p3", "x24c3p4", "x24c3p5", "x24c3p6a", "x24c3p6b", "x24c3p7", "x26c4a1", "x26c4a2", "x26c4a3", "x26c4a4", "x26c4b1", "x26c4b2", "x26c4b3", "x26c4b4", "x25c4a1", "x25c4a2", "x25c4a3", "x25c4a4", "x25c4b1", "x25c4b2", "x25c4b3", "x24c4p1", "x24c4p2", "x24c4p3", "x24c4p4", "x24c4p5", "x24c4p6", "m3a", "m3b", "m3c", "m3d", "m3e", "m4a", "m4b", "m4c", "m4d", "m4e", "m4f", "n3a", "n3b", "n3c", "n3d", "n3e", "n3f", "n3g", "n4a", "n4b", "n4c", "n4d", "n4e", "n4f", "n4g"];
 })();

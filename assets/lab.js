@@ -8,7 +8,7 @@ const esc = s => String(s ?? '').replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;
 /* chapters that have content files; others show as coming soon */
 const READY = new Set([12, 14, 15, 16, 11, 90]);
 const UNITCOL = { c3: '#3d5aad', c4: '#6f4cb5', ex: '#b8405a' };
-const VER = '1798180729';
+const VER = '1798183063';
 const chName = c => c.label || c.warm || ('Chapter ' + c.n);
 const secName = id => CH[SEC[id].ch].label ? SEC[id].title : id + ' ' + SEC[id].title;
 
