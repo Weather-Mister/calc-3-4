@@ -5,10 +5,12 @@ window.CATALOG = {
     { id: "c3", name: "Calculus 3", color: "c3",
       blurb: "Functions of several variables: partial derivatives, then double and triple integrals.",
       chapters: [
-        { n: 12, title: "Vectors and the Geometry of Space (refresher)", optional: true, sections: [
+        { n: 12, warm: "Warm-up", title: "Warm-up: vectors, surfaces, space curves and polar", sections: [
           ["12.3", "Vectors, the dot product and the cross product"],
           ["12.5", "Equations of lines and planes"],
-          ["12.6", "Cylinders and quadric surfaces"] ] },
+          ["12.6", "Cylinders and quadric surfaces"],
+          ["13.1", "Space curves, tangent lines and arc length"],
+          ["10.3", "Polar coordinates and polar curves"] ] },
         { n: 14, title: "Partial Derivatives", sections: [
           ["14.1", "Functions of several variables"],
           ["14.2", "Limits and continuity"],

@@ -8,8 +8,8 @@ const esc = s => String(s ?? '').replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;
 /* chapters that have content files; others show as coming soon */
 const READY = new Set([12, 14, 15, 16, 11, 90]);
 const UNITCOL = { c3: '#3d5aad', c4: '#6f4cb5', ex: '#b8405a' };
-const VER = '1798125487';
-const chName = c => c.label || ('Chapter ' + c.n);
+const VER = '1798178666';
+const chName = c => c.label || c.warm || ('Chapter ' + c.n);
 const secName = id => CH[SEC[id].ch].label ? SEC[id].title : id + ' ' + SEC[id].title;
 
 /* ---------- catalog ---------- */
@@ -115,7 +115,7 @@ function renderCourseMap(){
      <span class="courseLessonPickerLabel">Chapter</span>
      <div class="courseLessonSelectWrap">
        <select id="courseLessonSelect" class="courseLessonSelect" aria-label="Chapter">
-         ${CATALOG.units.map(u => `<optgroup label="${esc(u.name)}">${u.chapters.map(x => `<option value="${x.n}" ${x.n === S.ch ? 'selected' : ''}>${x.label ? esc(x.title) : `Chapter ${x.n} — ${esc(x.title)}`}${x.optional ? ' (refresher)' : ''}${READY.has(x.n) ? '' : ' (coming soon)'}</option>`).join('')}</optgroup>`).join('')}
+         ${CATALOG.units.map(u => `<optgroup label="${esc(u.name)}">${u.chapters.map(x => `<option value="${x.n}" ${x.n === S.ch ? 'selected' : ''}>${x.label || x.warm ? esc(x.title) : `Chapter ${x.n} — ${esc(x.title)}`}${x.optional ? ' (refresher)' : ''}${READY.has(x.n) ? '' : ' (coming soon)'}</option>`).join('')}</optgroup>`).join('')}
        </select>
      </div>
      <div class="courseLessonPickerMeta">
@@ -128,7 +128,7 @@ function renderCourseMap(){
 function renderSidebar(){
   const host = $('#unitList'); host.innerHTML = '';
   const c = CH[S.ch], col = UNITCOL[c.unit.id];
-  const lab = document.createElement('div'); lab.className = 'unitSectionLabel'; lab.textContent = c.label ? 'Papers and practice' : `Chapter ${c.n} sections`; host.appendChild(lab);
+  const lab = document.createElement('div'); lab.className = 'unitSectionLabel'; lab.textContent = c.label ? 'Papers and practice' : `${chName(c)} sections`; host.appendChild(lab);
   if (!DATA[S.ch]) return;
   c.sections.forEach(([id, title]) => {
     const box = document.createElement('div'); box.className = 'unit';
@@ -150,7 +150,7 @@ function updateProgress(){
   const c = CH[S.ch]; let tot = 0, dn = 0;
   if (DATA[S.ch]) c.sections.forEach(([id]) => sectionParts(id).forEach((p, pi) => { tot++; if (S.done[id + '|' + pi]) dn++; }));
   const pct = tot ? Math.round(dn / tot * 100) : 0;
-  $('#progressLabel').textContent = `${c.label || 'Chapter ' + c.n} progress`;
+  $('#progressLabel').textContent = `${chName(c)} progress`;
   $('#progressPct').textContent = pct + '%'; $('#progressFill').style.width = pct + '%';
 }
 
@@ -382,7 +382,7 @@ window.toggleHeroTools = function(force){
 };
 window.openFormulas = function(){
   const c = CH[S.ch], d = DATA[S.ch]; if (!d) return;
-  $('#formulaTitle').textContent = `${c.label ? c.title : 'Chapter ' + c.n} formula sheet`;
+  $('#formulaTitle').textContent = `${c.label ? c.title : chName(c)} formula sheet`;
   $('#formulaBody').innerHTML = c.sections.map(([id, t]) => { const f = (d.sections[id] || {}).formulas || []; return f.length ? `<h3>${id} ${esc(t)}</h3>${formulasHTML(f)}` : ''; }).join('');
   $('#formulaModal').classList.add('open'); typeset($('#formulaBody'));
 };

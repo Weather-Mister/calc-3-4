@@ -34,9 +34,9 @@ problems:[
 E("Problem 1","",String.raw`<p>Find the domain of \(f(x,y)=\ln(9-x^2-9y^2)\).</p>`,
 [String.raw`<p><b>Log needs a positive input.</b> \(9-x^2-9y^2\gt0\), so \(\frac{x^2}{9}+y^2\lt1\).</p>`,String.raw`<p>The inside of an ellipse with semi-axes 3 and 1, not including the edge.</p>`],String.raw`\(\frac{x^2}{9}+y^2\lt1\)`),
 E("Problem 2","",String.raw`<p>Describe the level surfaces of \(f(x,y,z)=x^2+y^2-z\).</p>`,
-[String.raw`<p><b>Set \(f=k\).</b> \(z=x^2+y^2-k\).</p>`,String.raw`<p>Copies of the paraboloid \(z=x^2+y^2\), shifted down by \(k\).</p>`],String.raw`Paraboloids \(z=x^2+y^2-k\)`),
+[String.raw`<p><b>Set \(f=k\).</b> \(z=x^2+y^2-k\).</p>`,String.raw`<p><b>Read the levels.</b> Copies of the paraboloid \(z=x^2+y^2\), shifted down by \(k\).</p>`],String.raw`Paraboloids \(z=x^2+y^2-k\)`),
 E("Problem 3","",String.raw`<p>On a contour map of \(f\), the level curves near \(A\) are packed tightly and near \(B\) they are far apart. Where is \(|\nabla f|\) larger?</p>`,
-[String.raw`<p><b>Tight spacing means a big change in height over a small distance.</b> That is a steep slope.</p>`,String.raw`<p>So \(|\nabla f|\), the steepest slope, is larger at \(A\).</p>`],String.raw`At \(A\)`)],
+[String.raw`<p><b>Tight spacing means a big change in height over a small distance.</b> That is a steep slope.</p>`,String.raw`<p><b>Close curves mean steep.</b> So \(|\nabla f|\), the steepest slope, is larger at \(A\).</p>`],String.raw`At \(A\)`)],
 mistakes:[String.raw`Forgetting that \(\ln\) needs a strictly positive input, so the edge is excluded.`,String.raw`Reading contour spacing backwards: close curves are steep, not flat.`],
 check:[Q(String.raw`The level curves of \(f(x,y)=x-y^2\) are`,["parabolas","circles","lines","hyperbolas"],0,String.raw`\(x-y^2=k\) means \(x=y^2+k\): parabolas opening right.`,[null,"Circles need x² + y² together.","Lines need both variables to the first power.","Hyperbolas need x² − y²."]),
 Q(String.raw`On a contour map, small closed loops around a point with values decreasing toward it mean`,["a local minimum","a local maximum","a saddle point","nothing can be said"],0,String.raw`Values decrease as you go in from every direction, so the centre is lower than everything around it.`,[null,"For a maximum the values would increase toward the centre.","A saddle shows crossing curves, not nested loops.","Nested loops with decreasing values tell you exactly what is there."]),
@@ -70,7 +70,7 @@ String.raw`<p><b>Squeeze.</b> \(\left|\frac{3x^2y}{x^2+y^2}\right|=3|y|\cdot\fra
 String.raw`<p><b>Conclude.</b> \(3|y|\to0\), so the limit is \(0\).</p>`],String.raw`\(0\)`)],
 problems:[
 E("Problem 1","",String.raw`<p>Find \(\lim_{(x,y)\to(0,0)}\dfrac{x^2y^2}{x^2+y^2}\) or show it does not exist.</p>`,
-[String.raw`<p><b>Degree 4 over degree 2.</b> Expect \(0\).</p>`,String.raw`<p>\(\frac{x^2y^2}{x^2+y^2}=y^2\cdot\frac{x^2}{x^2+y^2}\le y^2\to0\).</p>`],String.raw`\(0\)`),
+[String.raw`<p><b>Degree 4 over degree 2.</b> Expect \(0\).</p>`,String.raw`<p><b>Squeeze it.</b> \(\frac{x^2y^2}{x^2+y^2}=y^2\cdot\frac{x^2}{x^2+y^2}\le y^2\to0\).</p>`],String.raw`\(0\)`),
 E("Problem 2","",String.raw`<p>Show that \(\lim_{(x,y)\to(0,0)}\dfrac{xy^2}{x^2+y^4}\) does not exist.</p>`,
 [String.raw`<p><b>Lines first.</b> On \(y=mx\): \(\frac{m^2x^3}{x^2+m^4x^4}=\frac{m^2x}{1+m^4x^2}\to0\). Every line gives 0, which proves nothing.</p>`,
 String.raw`<p><b>Balance the bottom.</b> \(x^2\) and \(y^4\) match on \(x=y^2\): \(\frac{y^4}{2y^4}=\frac12\).</p>`,
@@ -115,13 +115,13 @@ E("Example 3","Implicit differentiation",String.raw`<p>\(x^2+2y^2+3z^2=1\) defin
 String.raw`<p><b>Formula.</b> \(\frac{\partial z}{\partial x}=-\frac{2x}{6z}=-\frac{x}{3z}\).</p>`],String.raw`\(-\frac{x}{3z}\)`)],
 problems:[
 E("Problem 1","",String.raw`<p>Find all first partials of \(w=\ln(x+2y+3z)\).</p>`,
-[String.raw`<p><b>Chain rule, one variable at a time.</b> The inside has derivative 1, 2, 3 in \(x,y,z\).</p>`,String.raw`<p>\(w_x=\frac{1}{x+2y+3z}\), \(w_y=\frac{2}{x+2y+3z}\), \(w_z=\frac{3}{x+2y+3z}\).</p>`],String.raw`\(\frac{1}{u},\frac{2}{u},\frac{3}{u}\) with \(u=x+2y+3z\)`),
+[String.raw`<p><b>Chain rule, one variable at a time.</b> The inside has derivative 1, 2, 3 in \(x,y,z\).</p>`,String.raw`<p><b>Chain rule on the log.</b> \(w_x=\frac{1}{x+2y+3z}\), \(w_y=\frac{2}{x+2y+3z}\), \(w_z=\frac{3}{x+2y+3z}\).</p>`],String.raw`\(\frac{1}{u},\frac{2}{u},\frac{3}{u}\) with \(u=x+2y+3z\)`),
 E("Problem 2","",String.raw`<p>Show that \(u=e^{-t}\sin x\) satisfies the heat equation \(u_t=u_{xx}\).</p>`,
-[String.raw`<p>\(u_t=-e^{-t}\sin x\).</p>`,String.raw`<p>\(u_x=e^{-t}\cos x\), \(u_{xx}=-e^{-t}\sin x\). They match.</p>`],String.raw`Both sides equal \(-e^{-t}\sin x\).`),
+[String.raw`<p><b>Time derivative.</b> \(u_t=-e^{-t}\sin x\).</p>`,String.raw`<p><b>Two space derivatives, then compare.</b> \(u_x=e^{-t}\cos x\), \(u_{xx}=-e^{-t}\sin x\). They match.</p>`],String.raw`Both sides equal \(-e^{-t}\sin x\).`),
 E("Problem 3","",String.raw`<p>\(f(x,y)=\sqrt[3]{x^3+y^3}\). Find \(f_x(0,0)\).</p>`,
-[String.raw`<p><b>Definition</b> (the formula for \(f_x\) has \(0/0\) at the origin): \(f(h,0)=\sqrt[3]{h^3}=h\).</p>`,String.raw`<p>\(f_x(0,0)=\lim\frac{h-0}{h}=1\).</p>`],String.raw`\(1\)`),
+[String.raw`<p><b>Definition</b> (the formula for \(f_x\) has \(0/0\) at the origin): \(f(h,0)=\sqrt[3]{h^3}=h\).</p>`,String.raw`<p><b>Use the definition, since the formula breaks at the origin.</b> \(f_x(0,0)=\lim\frac{h-0}{h}=1\).</p>`],String.raw`\(1\)`),
 E("Problem 4","",String.raw`<p>\(xyz=\cos(x+y+z)\). Find \(\partial z/\partial x\).</p>`,
-[String.raw`<p><b>\(F=xyz-\cos(x+y+z)\).</b> \(F_x=yz+\sin(x+y+z)\), \(F_z=xy+\sin(x+y+z)\).</p>`,String.raw`<p>\(\frac{\partial z}{\partial x}=-\frac{yz+\sin(x+y+z)}{xy+\sin(x+y+z)}\).</p>`],String.raw`\(-\dfrac{yz+\sin(x+y+z)}{xy+\sin(x+y+z)}\)`)],
+[String.raw`<p><b>\(F=xyz-\cos(x+y+z)\).</b> \(F_x=yz+\sin(x+y+z)\), \(F_z=xy+\sin(x+y+z)\).</p>`,String.raw`<p><b>Implicit formula \(-F_x/F_z\).</b> \(\frac{\partial z}{\partial x}=-\frac{yz+\sin(x+y+z)}{xy+\sin(x+y+z)}\).</p>`],String.raw`\(-\dfrac{yz+\sin(x+y+z)}{xy+\sin(x+y+z)}\)`)],
 mistakes:[String.raw`Differentiating the formula at a point where the function is defined separately. Use the limit definition there.`,String.raw`Forgetting the minus sign in \(-F_x/F_z\).`,String.raw`Treating the frozen variable as zero instead of as a constant: \(\partial_x(xy)=y\), not \(0\).`],
 check:[Q(String.raw`\(\partial_x(x^2y^3)\) is`,["\\(2xy^3\\)","\\(3x^2y^2\\)","\\(2xy^3+3x^2y^2\\)","\\(2x\\)"],0,String.raw`Freeze \(y\), so \(y^3\) is a constant multiplier.`,[null,"That is the y-partial.","That adds both partials; a partial uses only one variable.","y³ is a constant, not 1; it stays as a factor."]),
 Q(String.raw`When must you use the limit definition for \(f_x(0,0)\)?`,["when f is given by a separate value at the origin","always","never, the formula always works","only for three variables"],0,String.raw`A formula valid only away from the origin says nothing about the derivative at the origin.`,[null,"For an ordinary formula valid at the point, just differentiate.","The formula can fail at the special point, as in the exam questions.","The number of variables doesn't matter."]),
@@ -131,7 +131,7 @@ idea:String.raw`<p>Zoom in on a smooth surface and it looks flat: a tangent plan
 body:String.raw`
 <p>The tangent plane at \((a,b,f(a,b))\) contains the two slice tangent lines from 14.3, with slopes \(f_x\) and \(f_y\). That pins it down.</p>
 <div class="def"><span class="lab">Tangent plane to \(z=f(x,y)\)</span>
-<p>\[z=f(a,b)+f_x(a,b)(x-a)+f_y(a,b)(y-b).\]</p>
+<p>\[\begin{aligned}z=f(a,b)&+f_x(a,b)(x-a)\\&+f_y(a,b)(y-b).\end{aligned}\]</p>
 <p>The right side is the <b>linearization</b> \(L(x,y)\), and \(f(x,y)\approx L(x,y)\) near \((a,b)\).</p></div>
 <p>For a level surface \(F(x,y,z)=k\), the gradient \(\nabla F\) is normal (14.6), so the tangent plane is \(F_x(x-x_0)+F_y(y-y_0)+F_z(z-z_0)=0\). The graph \(z=f(x,y)\) is the level surface \(f(x,y)-z=0\), whose normal is \(\langle f_x,f_y,-1\rangle\).</p>
 <h3>Differentials</h3>
@@ -157,11 +157,11 @@ String.raw`<p><b>Continuity.</b> On \(y=x\), \(f=\frac12\), but \(f(0,0)=0\). No
 String.raw`<p><b>Conclude.</b> Differentiable functions are continuous, so \(f\) is not differentiable at the origin, even though both partials exist.</p>`],String.raw`Partials are 0; not differentiable since not continuous.`)],
 problems:[
 E("Problem 1","",String.raw`<p>Find the linearization of \(f(x,y)=\sqrt{x^2+y^2}\) at \((3,4)\) and estimate \(\sqrt{3.02^2+3.97^2}\).</p>`,
-[String.raw`<p>\(f=5\), \(f_x=\frac x5=\frac35\), \(f_y=\frac45\).</p>`,String.raw`<p>\(L=5+\frac35(x-3)+\frac45(y-4)\). At \((3.02,3.97)\): \(5+0.012-0.024=4.988\).</p>`],String.raw`\(L=5+\frac35(x-3)+\frac45(y-4)\); \(\approx4.988\)`),
+[String.raw`<p><b>Values at the nearby nice point \((3,4)\).</b> \(f=5\), \(f_x=\frac x5=\frac35\), \(f_y=\frac45\).</p>`,String.raw`<p><b>Linearize, then plug in.</b> \(L=5+\frac35(x-3)+\frac45(y-4)\). At \((3.02,3.97)\): \(5+0.012-0.024=4.988\).</p>`],String.raw`\(L=5+\frac35(x-3)+\frac45(y-4)\); \(\approx4.988\)`),
 E("Problem 2","",String.raw`<p>Find the tangent plane to the surface \(xy+yz+zx=11\) at \((1,2,3)\).</p>`,
-[String.raw`<p><b>Gradient.</b> \(\nabla F=\langle y+z,\ x+z,\ x+y\rangle=\langle5,4,3\rangle\).</p>`,String.raw`<p>\(5(x-1)+4(y-2)+3(z-3)=0\), so \(5x+4y+3z=22\).</p>`],String.raw`\(5x+4y+3z=22\)`),
+[String.raw`<p><b>Gradient.</b> \(\nabla F=\langle y+z,\ x+z,\ x+y\rangle=\langle5,4,3\rangle\).</p>`,String.raw`<p><b>Normal from the gradient, through the point.</b> \(5(x-1)+4(y-2)+3(z-3)=0\), so \(5x+4y+3z=22\).</p>`],String.raw`\(5x+4y+3z=22\)`),
 E("Problem 3","",String.raw`<p>Explain why \(f(x,y)=x^2y+\sin y\) is differentiable everywhere.</p>`,
-[String.raw`<p>\(f_x=2xy\) and \(f_y=x^2+\cos y\) exist everywhere and are continuous. By the first fact, \(f\) is differentiable everywhere.</p>`],String.raw`Its partials are continuous everywhere.`),
+[String.raw`<p><b>Why differentiable: continuous partials.</b> \(f_x=2xy\) and \(f_y=x^2+\cos y\) exist everywhere and are continuous. By the first fact, \(f\) is differentiable everywhere.</p>`],String.raw`Its partials are continuous everywhere.`),
 X('x26c3b1')],
 mistakes:[String.raw`Thinking "both partials exist" means differentiable. It doesn't; you need continuity of the partials, or a direct check.`,String.raw`Evaluating the partials as formulas instead of at the point when writing the plane.`,String.raw`Using \(\langle f_x,f_y,1\rangle\) as the normal to a graph. It is \(\langle f_x,f_y,-1\rangle\) (or its negative).`],
 check:[Q(String.raw`If \(f_x(0,0)\) and \(f_y(0,0)\) both exist, then \(f\)`,["may still fail to be differentiable at (0,0)","is differentiable at (0,0)","is continuous at (0,0)","has a tangent plane at (0,0)"],0,String.raw`Example 3 has both partials and is not even continuous.`,[null,"You need the partials to be continuous near the point, not just to exist.","Example 3 has both partials and still isn't continuous.","A tangent plane needs differentiability."]),
@@ -178,7 +178,7 @@ body:String.raw`
 <p>Always evaluate \(f_x\) and \(f_y\) at the point \((x(t_0),y(t_0))\), not at \(t_0\). That is the most common slip.</p>
 <h3>The second derivative along a curve</h3>
 <p>Differentiate \(z'=f_xx'+f_yy'\) once more. \(f_x\) itself changes with \(t\) (by the chain rule again), and \(x'\) changes too (product rule):</p>
-<p>\[z''=f_{xx}(x')^2+2f_{xy}x'y'+f_{yy}(y')^2+f_xx''+f_yy''.\]</p>
+<p>\[\begin{aligned}z''&=f_{xx}(x')^2+2f_{xy}x'y'+f_{yy}(y')^2\\&\quad+f_xx''+f_yy''.\end{aligned}\]</p>
 <p>2024 Calc 3 Problem 3 asked for exactly this (it is in 14.7, since its last part needs the second derivative test).</p>
 <h3>Implicit differentiation, again</h3>
 <p>If \(F(x,y)=0\) defines \(y(x)\), then by the chain rule \(F_x+F_y\frac{dy}{dx}=0\), so \(\frac{dy}{dx}=-\frac{F_x}{F_y}\). The same idea gives the formulas at the end of 14.3.</p>`,
@@ -194,15 +194,15 @@ String.raw`<p><b>Partials there.</b> \(f_x=2xy^3=2\), \(f_y=3x^2y^2=3\). \(\frac
 String.raw`<p><b>Chain rule.</b> \(2(-1)+3(2)=4\).</p>`],String.raw`\(4\)`),
 E("Example 3","Polar coordinates",String.raw`<p>\(u=f(x,y)\) with \(x=r\cos\theta\), \(y=r\sin\theta\). Express \(u_r\) and \(u_\theta\) in terms of \(f_x,f_y\).</p>`,
 [String.raw`<p><b>Tree.</b> \(u\) depends on \(x,y\), which depend on \(r,\theta\).</p>`,
-String.raw`<p>\(u_r=f_x\cos\theta+f_y\sin\theta\), and \(u_\theta=f_x(-r\sin\theta)+f_y(r\cos\theta)\).</p>`],String.raw`\(u_r=f_x\cos\theta+f_y\sin\theta\), \(u_\theta=-rf_x\sin\theta+rf_y\cos\theta\)`)],
+String.raw`<p><b>Chain rule, one path per variable.</b> \(u_r=f_x\cos\theta+f_y\sin\theta\), and \(u_\theta=f_x(-r\sin\theta)+f_y(r\cos\theta)\).</p>`],String.raw`\(u_r=f_x\cos\theta+f_y\sin\theta\), \(u_\theta=-rf_x\sin\theta+rf_y\cos\theta\)`)],
 problems:[
 E("Problem 1","",String.raw`<p>\(x^2y+y^3=2x+8\). Find \(dy/dx\).</p>`,
-[String.raw`<p><b>\(F=x^2y+y^3-2x-8\).</b> \(F_x=2xy-2\), \(F_y=x^2+3y^2\).</p>`,String.raw`<p>\(\frac{dy}{dx}=-\frac{2xy-2}{x^2+3y^2}\).</p>`],String.raw`\(-\dfrac{2xy-2}{x^2+3y^2}\)`),
+[String.raw`<p><b>\(F=x^2y+y^3-2x-8\).</b> \(F_x=2xy-2\), \(F_y=x^2+3y^2\).</p>`,String.raw`<p><b>Implicit formula \(-F_x/F_y\).</b> \(\frac{dy}{dx}=-\frac{2xy-2}{x^2+3y^2}\).</p>`],String.raw`\(-\dfrac{2xy-2}{x^2+3y^2}\)`),
 E("Problem 2","",String.raw`<p>\(w=xy+yz\), \(x=t\), \(y=t^2\), \(z=t^3\). Find \(dw/dt\) two ways.</p>`,
 [String.raw`<p><b>Chain rule.</b> \(w_x=y\), \(w_y=x+z\), \(w_z=y\): \(y(1)+(x+z)(2t)+y(3t^2)=t^2+2t^2+2t^4+3t^4=3t^2+5t^4\).</p>`,
 String.raw`<p><b>Directly.</b> \(w=t^3+t^5\), so \(w'=3t^2+5t^4\). Same.</p>`],String.raw`\(3t^2+5t^4\)`),
 E("Problem 3","",String.raw`<p>The radius of a cylinder grows at 2 cm/s and its height shrinks at 3 cm/s. How fast is the volume changing when \(r=4\), \(h=10\)?</p>`,
-[String.raw`<p>\(V=\pi r^2h\): \(\frac{dV}{dt}=2\pi rh\,r'+\pi r^2h'=2\pi(40)(2)+\pi(16)(-3)=160\pi-48\pi\).</p>`],String.raw`\(112\pi\) cm³/s`),
+[String.raw`<p><b>Chain rule in time, then plug in.</b> \(V=\pi r^2h\): \(\frac{dV}{dt}=2\pi rh\,r'+\pi r^2h'=2\pi(40)(2)+\pi(16)(-3)=160\pi-48\pi\).</p>`],String.raw`\(112\pi\) cm³/s`),
 X('x25c3a3')],
 mistakes:[String.raw`Evaluating \(f_x\) at \(t_0\) instead of at the point \((x(t_0),y(t_0))\).`,String.raw`Leaving out the \(f_xx''+f_yy''\) terms in a second derivative.`,String.raw`Using the chain rule where \(f\) is not differentiable (it fails there, see the exam question in 14.4).`],
 check:[Q(String.raw`\(z=f(x,y)\), \(x=t^2\), \(y=3t\). Then \(dz/dt=\)`,["\\(2tf_x+3f_y\\)","\\(f_x+f_y\\)","\\(2tf_y+3f_x\\)","\\(f_x\\cdot f_y\\)"],0,String.raw`Each branch is (partial) times (rate of the middle variable): \(f_x\cdot2t+f_y\cdot3\).`,[null,"You need the rates dx/dt and dy/dt as factors.","The factors are matched to the wrong partials.","The roads add; they don't multiply."]),
@@ -233,11 +233,11 @@ String.raw`<p><b>Direction.</b> Along \(\langle-1,-2,6\rangle\).</p>`,
 String.raw`<p><b>Rate.</b> \(|\nabla T|=\frac58\sqrt{41}\).</p>`],String.raw`Direction \(\langle-1,-2,6\rangle\); rate \(\frac58\sqrt{41}\)`)],
 problems:[
 E("Problem 1","",String.raw`<p>Find the maximum rate of change of \(f(x,y)=xe^y\) at \((2,0)\) and its direction.</p>`,
-[String.raw`<p>\(\nabla f=\langle e^y,xe^y\rangle=\langle1,2\rangle\).</p>`,String.raw`<p>Max rate \(\sqrt5\), direction \(\frac{1}{\sqrt5}\langle1,2\rangle\).</p>`],String.raw`\(\sqrt5\), along \(\langle1,2\rangle\)`),
+[String.raw`<p><b>Gradient at the point.</b> \(\nabla f=\langle e^y,xe^y\rangle=\langle1,2\rangle\).</p>`,String.raw`<p><b>The gradient's length and direction.</b> Max rate \(\sqrt5\), direction \(\frac{1}{\sqrt5}\langle1,2\rangle\).</p>`],String.raw`\(\sqrt5\), along \(\langle1,2\rangle\)`),
 E("Problem 2","",String.raw`<p>For \(f=x^2+y^2\) at \((3,4)\), in which directions is \(D_{\mathbf u}f=0\)?</p>`,
-[String.raw`<p>\(\nabla f=\langle6,8\rangle\). Need \(\mathbf u\perp\langle6,8\rangle\).</p>`,String.raw`<p>\(\mathbf u=\pm\frac15\langle-4,3\rangle\), tangent to the circle through \((3,4)\).</p>`],String.raw`\(\pm\frac15\langle-4,3\rangle\)`),
+[String.raw`<p><b>Zero change means perpendicular to the gradient.</b> \(\nabla f=\langle6,8\rangle\). Need \(\mathbf u\perp\langle6,8\rangle\).</p>`,String.raw`<p><b>Unit vectors perpendicular to \(\langle6,8\rangle\).</b> \(\mathbf u=\pm\frac15\langle-4,3\rangle\), tangent to the circle through \((3,4)\).</p>`],String.raw`\(\pm\frac15\langle-4,3\rangle\)`),
 E("Problem 3","",String.raw`<p>Find the tangent plane and normal line to \(x^2+2y^2+3z^2=6\) at \((1,1,1)\).</p>`,
-[String.raw`<p>\(\nabla F=\langle2x,4y,6z\rangle=\langle2,4,6\rangle\).</p>`,String.raw`<p>Plane \(2(x-1)+4(y-1)+6(z-1)=0\), i.e. \(x+2y+3z=6\). Line \(\langle1,1,1\rangle+t\langle1,2,3\rangle\).</p>`],String.raw`\(x+2y+3z=6\); \(\mathbf r=\langle1+t,1+2t,1+3t\rangle\)`),
+[String.raw`<p><b>The gradient is normal to the level surface.</b> \(\nabla F=\langle2x,4y,6z\rangle=\langle2,4,6\rangle\).</p>`,String.raw`<p><b>Plane and normal line from that one vector.</b> Plane \(2(x-1)+4(y-1)+6(z-1)=0\), i.e. \(x+2y+3z=6\). Line \(\langle1,1,1\rangle+t\langle1,2,3\rangle\).</p>`],String.raw`\(x+2y+3z=6\); \(\mathbf r=\langle1+t,1+2t,1+3t\rangle\)`),
 X('x26c3a1'),X('x25c3b1')],
 mistakes:[String.raw`Forgetting to make \(\mathbf u\) a unit vector.`,String.raw`Using \(\nabla f\cdot\mathbf u\) for a function that is not differentiable at the point. Use the definition there.`,String.raw`Saying the maximum rate is \(\nabla f\). The rate is the number \(|\nabla f|\); the gradient is the direction.`],
 check:[Q(String.raw`At a point, \(|\nabla f|=5\). Which value of \(D_{\mathbf u}f\) is impossible?`,["6","5","0","−5"],0,String.raw`\(D_{\mathbf u}f=|\nabla f|\cos\theta\) lies between \(-5\) and \(5\).`,[null,"5 happens when u points along the gradient.","0 happens along the level curve.","−5 happens when u points against the gradient."]),
@@ -269,11 +269,11 @@ String.raw`<p><b>Edges.</b> \(y=0\): \(x^2\), from 0 to 9. \(x=3\): \(9-4y\), fr
 String.raw`<p><b>Compare.</b> Largest value 9 at \((3,0)\); smallest 0 at \((0,0)\) and \((2,2)\).</p>`],String.raw`Max \(9\) at \((3,0)\); min \(0\) at \((0,0)\) and \((2,2)\)`)],
 problems:[
 E("Problem 1","",String.raw`<p>Classify the critical point of \(f=x^2+xy+y^2-3x\).</p>`,
-[String.raw`<p>\(2x+y-3=0\), \(x+2y=0\): \(x=2\), \(y=-1\).</p>`,String.raw`<p>\(D=2\cdot2-1=3\gt0\), \(f_{xx}=2\gt0\): local min, \(f=4-2+1-6=-3\).</p>`],String.raw`Local min \(-3\) at \((2,-1)\)`),
+[String.raw`<p><b>Set both partials to zero.</b> \(2x+y-3=0\), \(x+2y=0\): \(x=2\), \(y=-1\).</p>`,String.raw`<p><b>Second derivative test.</b> \(D=2\cdot2-1=3\gt0\), \(f_{xx}=2\gt0\): local min, \(f=4-2+1-6=-3\).</p>`],String.raw`Local min \(-3\) at \((2,-1)\)`),
 E("Problem 2","",String.raw`<p>The test fails for \(f=x^4+y^4\) at the origin. Classify it anyway.</p>`,
-[String.raw`<p>All second partials are 0 there, so \(D=0\).</p>`,String.raw`<p>But \(f\ge0=f(0,0)\) everywhere: absolute (so local) minimum.</p>`],String.raw`Minimum`),
+[String.raw`<p><b>The test can't decide.</b> All second partials are 0 there, so \(D=0\).</p>`,String.raw`<p><b>Look at the function itself.</b> But \(f\ge0=f(0,0)\) everywhere: absolute (so local) minimum.</p>`],String.raw`Minimum`),
 E("Problem 3","",String.raw`<p>Find the point on the plane \(x+y+z=4\) closest to the origin, by minimizing a function of two variables.</p>`,
-[String.raw`<p><b>Minimize the squared distance.</b> \(z=4-x-y\), \(g=x^2+y^2+(4-x-y)^2\).</p>`,String.raw`<p>\(g_x=2x-2(4-x-y)=0\), \(g_y=2y-2(4-x-y)=0\): \(x=y\), \(3x=4\).</p>`,String.raw`<p>Point \((\frac43,\frac43,\frac43)\), distance \(\frac{4}{\sqrt3}\).</p>`],String.raw`\((\frac43,\frac43,\frac43)\)`),
+[String.raw`<p><b>Minimize the squared distance.</b> \(z=4-x-y\), \(g=x^2+y^2+(4-x-y)^2\).</p>`,String.raw`<p><b>Critical point of the squared distance.</b> \(g_x=2x-2(4-x-y)=0\), \(g_y=2y-2(4-x-y)=0\): \(x=y\), \(3x=4\).</p>`,String.raw`<p><b>Read off the point and distance.</b> Point \((\frac43,\frac43,\frac43)\), distance \(\frac{4}{\sqrt3}\).</p>`],String.raw`\((\frac43,\frac43,\frac43)\)`),
 X('x26c3a2'),X('x25c3a2'),X('x24c3p3'),X('x25c3a1')],
 mistakes:[String.raw`Calling \(D=0\) a saddle. The test is silent; look at the function.`,String.raw`Forgetting \(f_{xx}\) when \(D\gt0\): it decides max versus min.`,String.raw`Missing critical points by dividing by a variable that can be 0. Factor instead.`],
 check:[Q(String.raw`At a critical point \(f_{xx}=-3\), \(f_{yy}=-2\), \(f_{xy}=1\). It is`,["a local maximum","a local minimum","a saddle","unknown"],0,String.raw`\(D=6-1=5\gt0\) and \(f_{xx}\lt0\).`,[null,"With D > 0 the sign of f_xx decides, and f_xx < 0 means max.","A saddle needs D < 0.","D ≠ 0, so the test does decide."]),
@@ -307,11 +307,11 @@ String.raw`<p><b>Multiply by \(x,y,z\).</b> \(8xyz=2\lambda x^2=2\lambda y^2=2\l
 String.raw`<p><b>Constraint.</b> \(3x^2=3\), \(x=y=z=1\), \(V=8\). A cube.</p>`],String.raw`\(8\), a cube of side 2`)],
 problems:[
 E("Problem 1","",String.raw`<p>Find the max of \(f=xy\) on \(x^2+4y^2=8\).</p>`,
-[String.raw`<p>\(y=2\lambda x\), \(x=8\lambda y\). Then \(y=16\lambda^2y\): \(y=0\) (gives \(f=0\)) or \(\lambda^2=\frac1{16}\), so \(x=\pm2y\).</p>`,String.raw`<p>\(x=2y\): \(8y^2=8\), \(y=\pm1\), \(f=2y^2=2\).</p>`],String.raw`\(2\), at \((2,1)\) and \((-2,-1)\)`),
+[String.raw`<p><b>Solve the Lagrange equations.</b> \(y=2\lambda x\), \(x=8\lambda y\). Then \(y=16\lambda^2y\): \(y=0\) (gives \(f=0\)) or \(\lambda^2=\frac1{16}\), so \(x=\pm2y\).</p>`,String.raw`<p><b>Put it into the constraint.</b> \(x=2y\): \(8y^2=8\), \(y=\pm1\), \(f=2y^2=2\).</p>`],String.raw`\(2\), at \((2,1)\) and \((-2,-1)\)`),
 E("Problem 2","",String.raw`<p>Find the extreme values of \(f=x+2y\) on the curve where \(x+y+z=1\) meets \(y^2+z^2=4\).</p>`,
 [String.raw`<p><b>Two constraints.</b> \(\langle1,2,0\rangle=\lambda\langle1,1,1\rangle+\mu\langle0,2y,2z\rangle\).</p>`,
-String.raw`<p>First component: \(\lambda=1\). Then \(2=1+2\mu y\) and \(0=1+2\mu z\): \(y=\frac{1}{2\mu}\), \(z=-\frac{1}{2\mu}\), so \(z=-y\).</p>`,
-String.raw`<p>\(2y^2=4\): \(y=\pm\sqrt2\), \(z=\mp\sqrt2\), \(x=1\). \(f=1\pm2\sqrt2\).</p>`],String.raw`Max \(1+2\sqrt2\), min \(1-2\sqrt2\)`),
+String.raw`<p><b>Solve component by component.</b> First component: \(\lambda=1\). Then \(2=1+2\mu y\) and \(0=1+2\mu z\): \(y=\frac{1}{2\mu}\), \(z=-\frac{1}{2\mu}\), so \(z=-y\).</p>`,
+String.raw`<p><b>Use the constraints to finish.</b> \(2y^2=4\): \(y=\pm\sqrt2\), \(z=\mp\sqrt2\), \(x=1\). \(f=1\pm2\sqrt2\).</p>`],String.raw`Max \(1+2\sqrt2\), min \(1-2\sqrt2\)`),
 X('x26c3b2'),X('x25c3b2'),X('x24c3p4'),X('x24c3p2')],
 mistakes:[String.raw`Dividing two equations without first checking whether a variable could be 0. You lose solutions.`,String.raw`Forgetting the constraint equation itself; it is needed to finish.`,String.raw`Stopping at the solutions of the system. You must compare the values of \(f\) at all of them.`],
 check:[Q(String.raw`At a constrained maximum of \(f\) on \(g=k\),`,["∇f is parallel to ∇g","∇f = 0","∇g = 0","∇f is perpendicular to ∇g"],0,String.raw`The level curve of \(f\) is tangent to the constraint, so their normals are parallel.`,[null,"∇f is usually not 0 at a constrained max; f could keep growing off the constraint.","∇g = 0 would make the constraint degenerate there.","Perpendicular gradients would mean the curves cross at right angles, so f changes along the constraint."]),
