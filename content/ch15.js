@@ -155,7 +155,8 @@ body:String.raw`
 <p>Use symmetry first. If the region and the density are symmetric about a line, the centre of mass lies on that line, and you can skip that coordinate.</p>
 <h3>Moments of inertia and probability</h3>
 <p>The moment of inertia about the origin is \(I_0=\iint_D(x^2+y^2)\rho\,dA\) (distance squared times mass). A joint density \(f(x,y)\ge0\) with \(\iint f=1\) gives probabilities: \(P((X,Y)\in D)=\iint_Df\,dA\).</p>
-<p>The same formulas, with a triple integral, give the centre of mass of a solid (15.6 to 15.8). 2026 Calc 3 B3 asked for one.</p>`,
+<p>The same formulas, with a triple integral, give the centre of mass of a solid (15.6 to 15.8). 2026 Calc 3 B3 asked for one.</p>
+<p><b>Expected values.</b> The mean of \(X\) is the balance point of the density, the same idea as a centre of mass with \(f\) as the density: \(\mu_1=\iint x\,f(x,y)\,dA\) and \(\mu_2=\iint y\,f(x,y)\,dA\), over the whole plane.</p>`,
 formulas:[["Mass","\\(m=\\iint_D\\rho\\,dA\\)"],["Centre of mass","\\(\\bar x=\\frac1m\\iint x\\rho\\,dA,\\ \\bar y=\\frac1m\\iint y\\rho\\,dA\\)"],["Moment of inertia","\\(I_0=\\iint(x^2+y^2)\\rho\\,dA\\)"]],
 examples:[
 E("Example 1","A triangular plate",String.raw`<p>A plate fills the triangle with vertices \((0,0)\), \((1,0)\), \((0,2)\), with density \(\rho=1+3x+y\). Find its mass and centre of mass.</p>`,
@@ -167,7 +168,11 @@ E("Example 2","Use symmetry",String.raw`<p>Find the centre of mass of the half d
 [String.raw`<p><b>Symmetry.</b> The half disk is symmetric about the \(y\)-axis, so \(\bar x=0\).</p>`,
 String.raw`<p><b>Mass.</b> Half the unit disk: \(\frac\pi2\).</p>`,
 String.raw`<p><b>Moment.</b> \(\int_0^\pi\int_0^1r\sin\theta\cdot r\,dr\,d\theta=\frac13\cdot2=\frac23\).</p>`,
-String.raw`<p><b>Divide.</b> \(\bar y=\frac{2/3}{\pi/2}=\frac{4}{3\pi}\approx0.42\).</p>`],String.raw`\(\left(0,\frac{4}{3\pi}\right)\)`)],
+String.raw`<p><b>Divide.</b> \(\bar y=\frac{2/3}{\pi/2}=\frac{4}{3\pi}\approx0.42\).</p>`],String.raw`\(\left(0,\frac{4}{3\pi}\right)\)`),
+E("Example 4","An expected value",String.raw`\(X\) and \(Y\) have joint density \(f(x,y)=x+y\) on the square \([0,1]\times[0,1]\) (and 0 elsewhere). Check it is a density and find the mean of \(X\).`,
+[String.raw`<p><b>A density integrates to 1.</b> \(\int_0^1\int_0^1(x+y)\,dx\,dy=\frac12+\frac12=1\), and \(f\ge0\). Good.</p>`,
+String.raw`<p><b>Mean of \(X\).</b> \(\mu_1=\int_0^1\int_0^1x(x+y)\,dx\,dy=\int_0^1\int_0^1x^2\,dx\,dy+\int_0^1\int_0^1xy\,dx\,dy=\frac13+\frac14\).</p>`,
+String.raw`<p><b>Read it.</b> \(\frac7{12}\approx0.58\), a little above \(\frac12\), because the density is larger for big \(x\).</p>`],String.raw`\(\mu_1=\frac7{12}\)`)],
 problems:[
 E("Problem 1","",String.raw`<p>Find the mass of the square \([0,1]^2\) with density \(\rho=xy\).</p>`,
 [String.raw`<p><b>Mass is the integral of density; it splits.</b> \(\int_0^1x\,dx\int_0^1y\,dy=\frac14\).</p>`],String.raw`\(\frac14\)`),

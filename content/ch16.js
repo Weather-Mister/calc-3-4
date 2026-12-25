@@ -96,7 +96,14 @@ body:String.raw`
 <div class="key"><span class="lab">The field with a hole</span>
 <p>\(\mathbf F_0=\frac{\langle-y,x\rangle}{x^2+y^2}\) has \(P_y=Q_x\) everywhere except the origin, but \(\oint\mathbf F_0\cdot d\mathbf r=2\pi\) round any circle centred at the origin. It is <b>not</b> conservative on the punctured plane. It is conservative on any half-plane, where it equals \(\nabla\theta\) for a suitable angle function. 2024 and 2025 Calc 4 both built a question round this.</p></div>
 <h3>Finding a potential</h3>
-<div class="note"><span class="lab">How to find f</span><ol><li>Integrate \(P\) in \(x\): \(f=\int P\,dx+g(y)\).</li><li>Differentiate in \(y\) and set it equal to \(Q\). Solve for \(g'(y)\).</li><li>Integrate \(g'\). In 3D, carry \(h(y,z)\) and repeat with \(z\).</li></ol></div>`,
+<div class="note"><span class="lab">How to find f</span><ol><li>Integrate \(P\) in \(x\): \(f=\int P\,dx+g(y)\).</li><li>Differentiate in \(y\) and set it equal to \(Q\). Solve for \(g'(y)\).</li><li>Integrate \(g'\). In 3D, carry \(h(y,z)\) and repeat with \(z\).</li></ol></div>
+<h3>Three ways of saying the same thing</h3>
+<p>On an open connected region these three statements are equivalent, and exams ask you to use or prove the links.</p>
+<div class="thm"><span class="lab">Equivalent for a continuous field</span><ol><li>\(\mathbf F=\nabla f\) for some \(f\) (conservative).</li><li>\(\int_C\mathbf F\cdot d\mathbf r\) depends only on the endpoints of \(C\) (path independent).</li><li>\(\oint_C\mathbf F\cdot d\mathbf r=0\) round every closed curve.</li></ol></div>
+<p><b>Why 2 and 3 match.</b> Two paths \(C_1,C_2\) from \(A\) to \(B\) make a loop: \(C_1\) followed by \(C_2\) backwards. The loop integral is \(\int_{C_1}-\int_{C_2}\), so it is zero exactly when the two path integrals agree.</p>
+<p><b>Why 2 gives 1.</b> Fix a starting point \(A\) and define \(f(x,y)=\int_A^{(x,y)}\mathbf F\cdot d\mathbf r\), which makes sense because the path doesn't matter. Reach \((x,y)\) by a path whose last piece is horizontal. Along that piece only \(P\,dx\) counts, so differentiating in \(x\) gives \(f_x=P\). A last piece that is vertical gives \(f_y=Q\). So \(\nabla f=\mathbf F\).</p>
+<h3>Conservation of energy</h3>
+<p>This is where the name comes from. If a conservative force \(\mathbf F=-\nabla P\) moves a particle of mass \(m\) from \(A\) to \(B\), the work is \(P(A)-P(B)\) by the fundamental theorem. Newton's law \(\mathbf F=m\mathbf r''\) shows the same work equals the gain in kinetic energy \(K=\frac12m|\mathbf v|^2\). Setting the two equal gives \(P(A)+K(A)=P(B)+K(B)\): potential plus kinetic energy stays constant.</p>`,
 formulas:[["Fundamental theorem","\\(\\int_C\\nabla f\\cdot d\\mathbf r=f(B)-f(A)\\)"],["Test (2D, no holes)","\\(P_y=Q_x\\)"],["Closed loops","\\(\\oint_C\\nabla f\\cdot d\\mathbf r=0\\)"]],
 examples:[
 E("Example 1","Test, then find the potential",String.raw`<p>Is \(\mathbf F=\langle3+2xy,\ x^2-3y^2\rangle\) conservative? If so find \(f\), and evaluate \(\int_C\mathbf F\cdot d\mathbf r\) along any curve from \((1,0)\) to \((-1,0)\).</p>`,
@@ -107,7 +114,10 @@ String.raw`<p><b>Endpoints.</b> \(f(-1,0)-f(1,0)=-3-3=-6\).</p>`],String.raw`\(f
 E("Example 2","A 3D potential",String.raw`<p>Find a potential for \(\mathbf F=\langle y^2,\ 2xy+e^{3z},\ 3ye^{3z}\rangle\).</p>`,
 [String.raw`<p><b>From \(P\).</b> \(f=xy^2+g(y,z)\).</p>`,
 String.raw`<p><b>From \(Q\).</b> \(f_y=2xy+g_y=2xy+e^{3z}\), so \(g=ye^{3z}+h(z)\).</p>`,
-String.raw`<p><b>From \(R\).</b> \(f_z=3ye^{3z}+h'(z)=3ye^{3z}\), so \(h\) is constant.</p>`],String.raw`\(f=xy^2+ye^{3z}\)`)],
+String.raw`<p><b>From \(R\).</b> \(f_z=3ye^{3z}+h'(z)=3ye^{3z}\), so \(h\) is constant.</p>`],String.raw`\(f=xy^2+ye^{3z}\)`),
+E("Example 3","A closed loop",String.raw`Find \(\oint_C\mathbf F\cdot d\mathbf r\) for \(\mathbf F=\langle2xy+\cos x,\ x^2\rangle\), with \(C\) the ellipse \(x^2+4y^2=4\), once counterclockwise.`,
+[String.raw`<p><b>Don't parametrize yet.</b> Test first: \(P_y=2x\), \(Q_x=2x\), equal on the whole plane, which has no holes.</p>`,
+String.raw`<p><b>Conservative means every loop gives 0.</b> A closed curve starts and ends at the same point, so \(f(\text{end})-f(\text{start})=0\). Here \(f=x^2y+\sin x\).</p>`],String.raw`\(0\)`)],
 problems:[
 E("Problem 1","",String.raw`<p>Is \(\mathbf F=\langle x^2y,\ xy^2\rangle\) conservative?</p>`,
 [String.raw`<p><b>Test \(P_y=Q_x\).</b> \(P_y=x^2\), \(Q_x=y^2\). Not equal: no.</p>`],String.raw`No`),
@@ -189,7 +199,8 @@ body:String.raw`
 <ol><li>\(\operatorname{curl}(\nabla f)=\mathbf 0\) (gradient fields don't spin).</li><li>\(\operatorname{div}(\operatorname{curl}\mathbf F)=0\) (a curl field has no sources).</li><li>On all of \(\mathbb R^3\) (or any simply connected region), \(\operatorname{curl}\mathbf F=\mathbf 0\) implies \(\mathbf F\) is conservative.</li></ol></div>
 <p>Use them as tests. A field with nonzero divergence cannot be the curl of anything. A field with nonzero curl cannot be a gradient. 2025 Calc 4 A4 was five true-or-false statements built on exactly these facts (it sits in 16.9, since two parts need flux).</p>
 <h3>Vector forms of Green</h3>
-<p>\(\oint_C\mathbf F\cdot d\mathbf r=\iint_D(\operatorname{curl}\mathbf F)\cdot\mathbf k\,dA\) (circulation), and \(\oint_C\mathbf F\cdot\mathbf n\,ds=\iint_D\operatorname{div}\mathbf F\,dA\) (flux across the curve). These grow into Stokes and the divergence theorem.</p>`,
+<p>\(\oint_C\mathbf F\cdot d\mathbf r=\iint_D(\operatorname{curl}\mathbf F)\cdot\mathbf k\,dA\) (circulation), and \(\oint_C\mathbf F\cdot\mathbf n\,ds=\iint_D\operatorname{div}\mathbf F\,dA\) (flux across the curve). These grow into Stokes and the divergence theorem.</p>
+<p><b>The Laplace operator.</b> \(\operatorname{div}(\nabla f)=f_{xx}+f_{yy}+f_{zz}\), written \(\nabla^2f\) or \(\Delta f\). Functions with \(\nabla^2f=0\) are called harmonic, and Laplace's equation \(\nabla^2f=0\) describes steady temperature and electric potential.</p>`,
 formulas:[["Curl","\\(\\nabla\\times\\mathbf F=\\langle R_y-Q_z,\\ P_z-R_x,\\ Q_x-P_y\\rangle\\)"],["Divergence","\\(\\nabla\\cdot\\mathbf F=P_x+Q_y+R_z\\)"],["Identities","\\(\\nabla\\times\\nabla f=\\mathbf 0,\\quad\\nabla\\cdot(\\nabla\\times\\mathbf F)=0\\)"]],
 examples:[
 E("Example 1","Compute both",String.raw`<p>For \(\mathbf F=\langle xz,\ xyz,\ -y^2\rangle\), find \(\operatorname{curl}\mathbf F\) and \(\operatorname{div}\mathbf F\).</p>`,
@@ -272,7 +283,8 @@ body:String.raw`
 <div class="note"><span class="lab">Flux through a graph \(z=g(x,y)\), upward</span>
 <p>\(\displaystyle\iint_S\mathbf F\cdot d\mathbf S=\iint_D(-Pg_x-Qg_y+R)\,dA\).</p></div>
 <div class="key"><span class="lab">Spot a flux in disguise</span>
-<p>An integral like \(\iint_S\frac{xyz}{\sqrt{4x^2+4y^2+1}}\,dS\) on \(z=4-x^2-y^2\) is really \(\iint\mathbf F\cdot\mathbf n\,dS\) for a simple \(\mathbf F\), because \(\mathbf n=\frac{\langle2x,2y,1\rangle}{\sqrt{4x^2+4y^2+1}}\). 2024 Calc 4 Problem 4 then used the divergence theorem (16.9).</p></div>`,
+<p>An integral like \(\iint_S\frac{xyz}{\sqrt{4x^2+4y^2+1}}\,dS\) on \(z=4-x^2-y^2\) is really \(\iint\mathbf F\cdot\mathbf n\,dS\) for a simple \(\mathbf F\), because \(\mathbf n=\frac{\langle2x,2y,1\rangle}{\sqrt{4x^2+4y^2+1}}\). 2024 Calc 4 Problem 4 then used the divergence theorem (16.9).</p></div>
+<p><b>Not every surface has two sides.</b> To talk about flux you need a choice of unit normal that changes smoothly over the whole surface. A surface where this works is <b>orientable</b>. The Möbius strip is the standard surface where it fails: carry a normal once round the strip and it comes back pointing the other way. Every surface on the exams (graphs, spheres, cylinders, boundaries of solids) is orientable.</p>`,
 formulas:[["Scalar","\\(\\iint_S f\\,dS=\\iint_D f\\,|\\mathbf r_u\\times\\mathbf r_v|\\,dA\\)"],["Flux","\\(\\iint_S\\mathbf F\\cdot d\\mathbf S=\\iint_D\\mathbf F\\cdot(\\mathbf r_u\\times\\mathbf r_v)\\,dA\\)"],["Graph, upward","\\(\\iint_D(-Pg_x-Qg_y+R)\\,dA\\)"]],
 examples:[
 E("Example 1","A scalar surface integral",String.raw`<p>Evaluate \(\iint_Sz\,dS\) over the upper unit hemisphere.</p>`,

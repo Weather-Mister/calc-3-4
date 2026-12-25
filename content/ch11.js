@@ -434,7 +434,11 @@ body:String.raw`
 <tr><td>\((1+x)^k\)</td><td>\(\sum\binom kn x^n\)</td><td>1</td></tr></table></div>
 <p>\(\binom kn=\frac{k(k-1)\cdots(k-n+1)}{n!}\): the binomial series works for any real \(k\).</p>
 <h3>Three exam uses</h3>
-<div class="note"><span class="lab">Patterns</span><ol><li><b>Limits.</b> Replace each function by its first nonzero terms (2026 Calc 4 A3).</li><li><b>High derivatives.</b> Find the coefficient of \((x-a)^n\), then \(f^{(n)}(a)=n!\,c_n\).</li><li><b>Products and quotients.</b> Multiply known series and keep the terms you need (2025 Calc 4 A1).</li></ol></div>`,
+<div class="note"><span class="lab">Patterns</span><ol><li><b>Limits.</b> Replace each function by its first nonzero terms (2026 Calc 4 A3).</li><li><b>High derivatives.</b> Find the coefficient of \((x-a)^n\), then \(f^{(n)}(a)=n!\,c_n\).</li><li><b>Products and quotients.</b> Multiply known series and keep the terms you need (2025 Calc 4 A1).</li></ol></div>
+<h3>When does \(f\) equal its Taylor series?</h3>
+<p>Writing down the series is one step, but the series might converge to something else. It equals \(f\) exactly when the error of the Taylor polynomials goes to zero.</p>
+<div class="thm"><span class="lab">Taylor's theorem</span><p>If \(R_n(x)=f(x)-T_n(x)\to0\) as \(n\to\infty\) for \(|x-a|\lt R\), then \(f\) equals its Taylor series there. To show \(R_n\to0\), use Taylor's inequality from 11.11: \(|R_n(x)|\le\frac{M}{(n+1)!}|x-a|^{n+1}\) when \(|f^{(n+1)}|\le M\).</p></div>
+<p>A useful limit for this: \(\frac{d^n}{n!}\to0\) for every fixed \(d\), because the factorial eventually beats any power. It is the \(n\)th term of \(\sum\frac{d^n}{n!}\), which converges by the ratio test.</p>`,
 formulas:[["Taylor","\\(c_n=\\frac{f^{(n)}(a)}{n!}\\)"],["Derivative from a coefficient","\\(f^{(n)}(a)=n!\\,c_n\\)"],["Binomial","\\((1+x)^k=\\sum\\binom kn x^n\\)"]],
 examples:[
 E("Example 1","From derivatives",String.raw`<p>Find the Taylor series of \(e^x\) at \(a=2\).</p>`,
@@ -449,7 +453,12 @@ E("Example 3","A high derivative",String.raw`<p>Find \(f^{(10)}(0)\) for \(f=x^2
 [String.raw`<p><b>Why not differentiate.</b> Ten derivatives of a product is hopeless. A series gives every coefficient at once.</p>`,
 String.raw`<p><b>Series.</b> Put \(-x^2\) into \(e^u\): \(x^2\sum\frac{(-x^2)^n}{n!}=\sum\frac{(-1)^nx^{2n+2}}{n!}\).</p>`,
 String.raw`<p><b>Coefficient of \(x^{10}\).</b> \(2n+2=10\) gives \(n=4\): \(c_{10}=\frac{(-1)^4}{4!}=\frac1{24}\).</p>`,
-String.raw`<p><b>Turn it into a derivative.</b> \(f^{(10)}(0)=10!\,c_{10}=\frac{3628800}{24}=151200\).</p>`],String.raw`\(151200\)`)],
+String.raw`<p><b>Turn it into a derivative.</b> \(f^{(10)}(0)=10!\,c_{10}=\frac{3628800}{24}=151200\).</p>`],String.raw`\(151200\)`),
+E("Example 4","Proving the series is right",String.raw`Prove that \(e^x=\sum\frac{x^n}{n!}\) for every \(x\).`,
+[String.raw`<p><b>What has to be shown.</b> That \(R_n(x)\to0\) for each fixed \(x\). Fix \(d\gt0\) and look at \(|x|\le d\).</p>`,
+String.raw`<p><b>Find \(M\).</b> Every derivative is \(e^x\), and on \([-d,d]\) it is at most \(e^d\). So \(M=e^d\).</p>`,
+String.raw`<p><b>Taylor's inequality.</b> \(|R_n(x)|\le\frac{e^d}{(n+1)!}|x|^{n+1}\le e^d\,\frac{d^{n+1}}{(n+1)!}\).</p>`,
+String.raw`<p><b>Let \(n\to\infty\).</b> \(\frac{d^{n+1}}{(n+1)!}\to0\), so \(R_n(x)\to0\). Since \(d\) was any number, the series equals \(e^x\) everywhere.</p>`],String.raw`\(R_n(x)\to0\) for every \(x\), so \(e^x=\sum\frac{x^n}{n!}\)`)],
 problems:[
 E("Problem 1","",String.raw`<p>Find the first three nonzero terms of \(\sqrt{1+x}\).</p>`,
 [String.raw`<p><b>Binomial series with \(k=\frac12\).</b> \((1+x)^k=1+kx+\frac{k(k-1)}{2!}x^2+\cdots\)</p>`,
