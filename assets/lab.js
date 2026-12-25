@@ -8,7 +8,7 @@ const esc = s => String(s ?? '').replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;
 /* chapters that have content files; others show as coming soon */
 const READY = new Set([12, 14, 15, 16, 11, 90]);
 const UNITCOL = { c3: '#3d5aad', c4: '#6f4cb5', ex: '#b8405a' };
-const VER = '1798178666';
+const VER = '1798180729';
 const chName = c => c.label || c.warm || ('Chapter ' + c.n);
 const secName = id => CH[SEC[id].ch].label ? SEC[id].title : id + ' ' + SEC[id].title;
 
@@ -245,7 +245,7 @@ function tabsHTML(parts){
   return `<nav class="partTabs" aria-label="Parts of section ${S.sec}">${parts.map((p, i) => `<button class="partTab${i === S.part ? ' on' : ''}${S.done[S.sec + '|' + i] ? ' done' : ''}" data-p="${i}" ${i === S.part ? 'aria-current="step"' : ''}>${S.done[S.sec + '|' + i] ? '<span class="tick">✓</span>' : ''}${p.short || SHORT[p.kind]}<span class="n">${p.kind === 'learn' ? '' : p.screens.filter(x => x.type !== 'teach').length}</span></button>`).join('')}</nav>`;
 }
 const isFirstSection = () => CH[S.ch].sections[0][0] === S.sec;
-const welcomeHTML = () => S.tipSeen ? '' : `<div class="welcomeTip" id="welcomeTip"><b>How to use this:</b> go through Learn one slide at a time. In Examples and Problems, try each question on the whiteboard first, then open the solution one step at a time. Past exam questions sit inside Problems where their topic is taught, marked with the year and the points. Check gives you a short quiz. The last item in the chapter list, Exam practice, has every paper in full with a timer. Your place and progress are saved on this device.<button class="welcomeOk" id="welcomeOk">Got it</button></div>`;
+const welcomeHTML = () => S.tipSeen ? '' : `<div class="welcomeTip" id="welcomeTip"><b>How to use this:</b> go through Learn one slide at a time. In Examples and Problems, try each question on the whiteboard first, then open the solution one step at a time. Past exam questions sit inside Problems where their topic is taught, marked with the year and the points. Problems also has a book-style exercise set, marked Drill, Applied or Challenge. Check gives you a short quiz. The last item in the chapter list, Exam practice, has every paper in full with a timer. Your place and progress are saved on this device.<button class="welcomeOk" id="welcomeOk">Got it</button></div>`;
 
 function render(){
   const c = CH[S.ch];
